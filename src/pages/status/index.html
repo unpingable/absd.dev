@@ -163,10 +163,10 @@ The manual on this site is still the milestone's and does not describe these.</l
 <ul class="claims">
 <li><span class="label l-unsupported">UNSUPPORTED</span> <code>fork</code>, <code>exec</code> replacing a running image, signals, job control, process groups, threads.</li>
 <li><span class="label l-unsupported">UNSUPPORTED</span> Users, groups, UIDs, permission bits, <code>su</code>. Several sessions are not several users.</li>
-<li><span class="label l-unsupported">UNSUPPORTED</span> Kernel sockets. Not in this preview: IPv6, UDP, DNS, DHCP and outbound connections; the image serves SSH over one static IPv4 address. Network capabilities beyond that are under development and are not part of this preview.</li>
-<li><span class="label l-unsupported">UNSUPPORTED</span> Dynamic linking and Linux binaries. The preview image does include a few C programs, built statically with ABSD's C kit (sbase and Toybox adaptations; see intro(1) in the image).</li>
-<li><span class="label l-unsupported">UNSUPPORTED</span> Packages, <code>/etc/rc.d</code>, <code>syslogd</code>, <code>cron</code>, <code>/proc</code>, <code>fsck</code>, a screen editor, a pager, a GUI. The line editor <code>ed</code> is included.</li>
-<li><span class="label l-unsupported">UNSUPPORTED</span> <code>kill</code>, <code>top</code>, a system-wide process list: a process sees only itself and its own children.</li>
+<li><span class="label l-unsupported">UNSUPPORTED</span> Kernel sockets. Not in this preview: IPv6, UDP, DNS, DHCP and outbound connections; the image serves SSH over one static IPv4 address. Network capabilities beyond that are under development and are not part of this preview. The Developer Preview 4 disk carries no network policy, so every outbound request is refused at admission before a packet is sent.</li>
+<li><span class="label l-unsupported">UNSUPPORTED</span> Dynamic linking and Linux binaries. C programs are supported statically linked: the preview image includes a C compiler, <code>cc</code>, which compiles and links C programs in the guest against Picolibc and ABSD's own C library, and a few C programs built with ABSD's C kit (sbase and Toybox adaptations; see intro(1) in the image).</li>
+<li><span class="label l-unsupported">UNSUPPORTED</span> Packages, <code>/etc/rc.d</code>, <code>syslogd</code>, <code>cron</code>, <code>/proc</code>, <code>fsck</code>, a screen editor, a GUI. The line editor <code>ed</code> and the pager <code>more</code> are included; in Developer Preview 4, <code>man</code> and <code>more</code> do not page in an SSH session and print the whole page (absd-coord #317).</li>
+<li><span class="label l-unsupported">UNSUPPORTED</span> <code>kill</code> and other process control: no process-control right is granted. The preview image's <code>ps -A</code> and <code>top</code> show the kernel's process table read-only.</li>
 </ul>
 
 <h2 id="deferred">Deliberate deferrals</h2>

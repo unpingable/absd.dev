@@ -1,0 +1,79 @@
+schema = "absd-preview-manifest/1"
+signature = "unsigned"
+qualification = "built"
+limitations = ["Physical hardware qualification is not yet established.", "No rehearsal of these exact media is recorded in this manifest. Use by a reader without help is unverified.", "QEMU operator/core with the guest C compiler. The host SDK is outside this kit.", "This product includes software developed at Cygnus Support, Inc.", "This product includes software developed by the University of California, Berkeley and its contributors", "This product includes software developed by the University of California, Berkeley.", "Naming an organisation acknowledges its work; it does not imply that it endorses ABSD.", "ACKNOWLEDGEMENT ccadb-root-store: The root store data comes from the Common CA Database (CCADB) and is used under CDLA-Permissive-2.0 and the CCADB Data Usage Terms. Its use implies no endorsement by the CCADB or its contributors."]
+[release]
+id = "absd-preview-4"
+tag = "absd-preview-4"
+kernel_commit = "54a0a9efa0c1f8d7711d3307a255adc17bb4619a"
+platform_commit = "c8df1ee5cb27ada86cf8aab36eeeef3a80d4ea94"
+utils_commit = "4606e24a1bcf4296222e881a18d5637460711be2"
+[qemu]
+cpu_tcg = "max,vendor=GenuineIntel,+rdrand"
+memory_mib = 256
+smp = 1
+nic = "e1000"
+disk = "ide"
+firmware = "SeaBIOS"
+[assets.stock_install_plan]
+name = "INSTALL-PLAN.json"
+sha256 = "cac4253809e5989c023a7d63f39a115353542f5851aadddad27005d57e2fd322"
+bytes = 71101
+[assets.extra_1]
+name = "NOTICES.md"
+sha256 = "d6978d4879287246b44cc2c32dd8e073b2cc6a23c671e319c793b3f4e36824a6"
+bytes = 1993
+[assets.extra_2]
+name = "QUICKSTART.md"
+sha256 = "9a962f22286b9438bde4658610a2dce16e769e9c23690707750df5ece3d2d796"
+bytes = 8627
+[assets.stock_plan]
+name = "STOCK-PLAN.json"
+sha256 = "4dc2bfe4f8b7ef9fee74579d06abc76ad9a0be97b483dea9d7fbdef3b5a12469"
+bytes = 54619
+[assets.extra_4]
+name = "absd-try.py"
+sha256 = "db8c0862cd1862d954fcacda8776812012f086ff7c6a410e5785cb177b491772"
+bytes = 43476
+[assets.extra_5]
+name = "absd_fs.py"
+sha256 = "809bc314cdd797ecfc70001d4867b58397f74b4c615bb723bccb83dcd23629b0"
+bytes = 13142
+[assets.extra_6]
+name = "absd_image.py"
+sha256 = "00ea38d2cff23241619b43d3a77441d82272900168f61d828c94f6a3220b470b"
+bytes = 15878
+[assets.extra_7]
+name = "config_generation.py"
+sha256 = "d2a16d781ac27f0d5554c937b1d17c2bcdeaa4c113605876ab05719df894a91f"
+bytes = 8227
+[assets.disk]
+name = "disk.img.xz"
+raw_sha256 = "849e170101dd6f8364685018cdca4acad0055d721c0bb232b475a484ec27c3a2"
+raw_bytes = 2147483648
+sha256 = "13a94a682d4ebd968fef5a703b483eb9d3172155b06b43e4f7711fb3d17f6089"
+bytes = 26916584
+[assets.enroll_iso]
+name = "enroll.iso"
+sha256 = "92f663d248c862f0b372c1dfbfb7aa3d20b15c7079273bbc0ee41d76d4f099ef"
+bytes = 20019200
+[assets.operator_iso]
+name = "operator.iso"
+sha256 = "3578d040acba8576bc537b13dfa59395480774ef72cef383b1980498132559c4"
+bytes = 22190080
+[assets.extra_11]
+name = "operator_boot_binding.py"
+sha256 = "fda778e183dd4fe6b1a03fc22a8a647156f983f4ab8e9220c4554fdbf62f850f"
+bytes = 15324
+[assets.extra_12]
+name = "release_record.py"
+sha256 = "115227e60032f4a52af020df4a15b6714075c5cb926f3b069d2ae7cf96b35696"
+bytes = 6778
+[assets.extra_13]
+name = "served_ram.py"
+sha256 = "232c63d71884be4216860614108c4527b30a1f48debb6a6226abd94b49cf7bba"
+bytes = 3656
+[assets.extra_14]
+name = "storage_fence_state.py"
+sha256 = "2afe5085acc24dcd381686f0eb3050891ff3c46d421e30bc4c038f161e4c5b5c"
+bytes = 4745

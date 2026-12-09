@@ -257,10 +257,36 @@ class PreviewSelection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source components disagree"):
             bp.check_record(self.record, SOURCE_ID)
 
-    def test_current_preview3_inputs_pass_with_their_sealed_bytes(self):
+    def test_current_preview4_inputs_pass_with_their_sealed_bytes(self):
         record, files = bp.load(ROOT, SOURCE_ID)
-        self.assertEqual(record['tag'], 'absd-preview-3')
+        self.assertEqual(record['tag'], 'absd-preview-4')
         self.assertEqual(record['sums_sha256'], sha(files['SHA256SUMS']))
+        self.assertEqual({name: sha(data) for name, data in files.items()}, {
+            'KIT.SHA256SUMS': 'd5a42373ac3eba2fa801478f9209ad0b6a44789ccfc66915400414438e346d9b',
+            'MANIFEST.toml': 'b02003de9c2b717edda40040e2656a113b88a67e5528327ba53436fb9876dfb4',
+            'QUICKSTART.md': '9a962f22286b9438bde4658610a2dce16e769e9c23690707750df5ece3d2d796',
+            'SHA256SUMS': '7741dd95eba8ffc85a3d57f1be6d675e2c15298728220011c5e405e2ba1913f1',
+            'SHA256SUMS.source': 'cfb70a675d19a359b580528610d2dc03b152ffa5dbb43a7d1ee8cf37dff95fb8',
+        })
+
+    def test_preview4_record_states_the_disk_s_network_and_compiler(self):
+        record, _ = bp.load(ROOT, SOURCE_ID)
+        text = json.dumps(record)
+        # The sealed guide's "no trusted server" is corrected, never repeated
+        # as fact; the disk has no network policy and refuses at admission.
+        for stale in ("no pinned issuer", "no server list", "/bin/cc is absent", "man pages its output"):
+            self.assertNotIn(stale, text)
+        self.assertIn("refused at admission", text)
+        self.assertIn("root store compiled in", text)
+        self.assertIn("absd-coord #317", text)
+        self.assertIn("absd-coord #318", text)
+        self.assertIn("cc compiles and links C programs", text)
+
+    def test_retained_preview3_inputs_pass_with_their_sealed_bytes(self):
+        selected = bp.load(ROOT, SOURCE_ID)
+        record, files = next(item for item in bp.load_archives(ROOT, SOURCE_ID, selected[0])
+                             if item[0]['tag'] == 'absd-preview-3')
+        self.assertEqual(record['state'], 'published')
         self.assertEqual({name: sha(data) for name, data in files.items()}, {
             'KIT.SHA256SUMS': 'c211eab7ee3a1f096e84cbb6dd26acd9c15d422b2016d8abff9ccecf33f3421e',
             'MANIFEST.toml': 'e4df2fbdf7345af61970686d62fb5c018f06a65598d34580d366524ab89e2b07',
@@ -350,7 +376,8 @@ class PreviewSelection(unittest.TestCase):
         selected = bp.load(ROOT, SOURCE_ID)
         archived = bp.load_archives(ROOT, SOURCE_ID, selected[0])
         sizes = {record["tag"]: len(files["SHA256SUMS"]) for record, files in [selected] + archived}
-        self.assertEqual(sizes, {"absd-preview-3": 261, "absd-preview-2": 1054, "absd-preview-rc1": 1107})
+        self.assertEqual(sizes, {"absd-preview-4": 261, "absd-preview-3": 261, "absd-preview-2": 1054,
+                                 "absd-preview-rc1": 1107})
         with patch.object(build, "BINARY", selected), \
              patch.object(build, "BINARY_ARCHIVES", archived):
             outputs = build.binary_outputs()

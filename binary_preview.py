@@ -12,7 +12,7 @@ SHA256SUMS, never re-rendered. Standard library only.
     content/binary-preview/<tag>/QUICKSTART.md
 
 A record with a `kit` object describes a release whose media, manifest and
-helper travel inside one kit archive (Developer Preview 3). Its release
+helper travel inside one kit archive (Developer Preview 3 and later). Its release
 assets are the kit, the guide and `SHA256SUMS.source`, which the outer
 `SHA256SUMS` lists, and the source and notice files `SHA256SUMS.source`
 lists. Two more inputs are committed beside the three above:
@@ -57,11 +57,12 @@ KIT_INPUTS = INPUTS + (SOURCE_SUMS, KIT_SUMS)
 KIT_OUTER = ("QUICKSTART.md", SOURCE_SUMS)
 # Releases whose source is published at the release's own tag and whose media
 # keep their plain names (operator.iso, not <id>-operator.iso).
-SAME_TAG = ("absd-preview-2", "absd-preview-3")
+SAME_TAG = ("absd-preview-2", "absd-preview-3", "absd-preview-4")
 ROLES = (("operator_iso", "operator.iso"), ("enroll_iso", "enroll.iso"), ("disk", "disk.img.xz"))
 PUBLIC_NAMES = {"absd-preview-rc1": "ABSD Developer Preview 1",
                 "absd-preview-2": "ABSD Developer Preview 2",
-                "absd-preview-3": "ABSD Developer Preview 3"}
+                "absd-preview-3": "ABSD Developer Preview 3",
+                "absd-preview-4": "ABSD Developer Preview 4"}
 
 
 def display_name(record):

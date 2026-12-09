@@ -297,9 +297,9 @@ preview and milestone records remain separate.
 ## Developer Preview 3
 
 The human name is `ABSD Developer Preview 3` and the tag is `absd-preview-3`.
-`binary_preview.py` knows the name. Preview 3 is the selected record. Its
-sealed inputs, listed below, are in `content/binary-preview/absd-preview-3/`,
-copied byte for byte from the release set. Preview 2 is retained at
+`binary_preview.py` knows the name. Preview 3 is retained at
+`content/binary-preview/absd-preview-3.json` with its five inputs unchanged
+in `content/binary-preview/absd-preview-3/`. Preview 2 is retained at
 `content/binary-preview/absd-preview-2.json` with its three inputs unchanged.
 
 Preview 3's download is a kit: the guide starts from four downloaded files,
@@ -329,7 +329,7 @@ kit's list must contain the manifest, `NOTICES.md`, `absd-try.py` and the same
 has no download lines; it must name the four files, check `SHA256SUMS`
 against a separately obtained digest before it unpacks anything, and state
 the `VERIFIED release=` line for this release. Same-tag source and plain
-media names apply to `absd-preview-2` and `absd-preview-3`.
+media names apply to `absd-preview-2`, `absd-preview-3` and `absd-preview-4`.
 
 Committed inputs cannot show that the kit archive holds that manifest and
 that list. Before selecting a kit record, download the kit and run:
@@ -352,3 +352,27 @@ association, and the source association, date and evidence are bound only
 after the tag and release are public. Its source tree has no
 `docs/PREVIEW2-SOURCE.md`; the release page links that tree's `README.md`
 for the build instructions and limits.
+
+## Developer Preview 4
+
+The human name is `ABSD Developer Preview 4` and the tag is `absd-preview-4`.
+`binary_preview.py` knows the name. Preview 4 is the selected record, in kit
+form like Preview 3. Its five sealed inputs are in
+`content/binary-preview/absd-preview-4/`: `SHA256SUMS`, `SHA256SUMS.source`
+and `QUICKSTART.md` as staged for the release, and `MANIFEST.toml` and
+`KIT.SHA256SUMS` copied out of the verified kit. Its `SHA256SUMS.source` also
+lists `NATIVE-C-AUDIT.txt`, `RELEASE-SET.json`, the pinned crates and the
+LLVM, compiler-rt and Picolibc sources, so the record has 30 assets.
+
+The sealed guide says the disk has "no trusted server" for `https-fetch` and
+describes paging keys for `man`. Both are wrong for this disk and the guide
+cannot change: the record's added limitations carry the correction from the
+release notes (the root store is compiled in; the disk has no network
+policy, so every request is refused at admission) and the `man` and `more`
+paging regression, absd-coord #317, and the release notes' other known
+issues (`absd-sh` line continuation, absd-coord #318; `ed` on a new file). Do not describe Preview 4 as making
+HTTPS or any outbound connection.
+
+The sequence is Preview 3's: Preview 4 is selected as `draft` with no source
+association, and the source association, date and evidence are bound only
+after the tag and release are public.

@@ -1,0 +1,138 @@
+{
+  "schema": "absd-binary-preview/1",
+  "repository": "https://github.com/unpingable/absd",
+  "tag": "absd-preview-3",
+  "display_name": "ABSD Developer Preview 3",
+  "release_id": "absd-preview-3",
+  "kernel_commit": "0046112efdd8d38f17d119a19dbefcd83058ff81",
+  "platform_commit": "be522e9f98002e572be909916d631605489676a9",
+  "utils_commit": "ed288eefc9d7322f4ff7c1aaf19b5a779a9e9542",
+  "release_date": "2026-11-28",
+  "state": "published",
+  "signature": "unsigned",
+  "qualification": "published",
+  "evidence": [
+    {
+      "level": "published",
+      "label": "ABSD Developer Preview 3 release",
+      "url": "https://github.com/unpingable/absd/releases/tag/absd-preview-3"
+    }
+  ],
+  "assets": [
+    {
+      "name": "QUICKSTART.md",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/QUICKSTART.md",
+      "bytes": 8293,
+      "sha256": "80934fa1c7928cfe01460b238e4c272a32ce68d6d5a9cb93413a33ea88528a3b"
+    },
+    {
+      "name": "SHA256SUMS.source",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/SHA256SUMS.source",
+      "bytes": 891,
+      "sha256": "1d8238f25171ef399cbcb45fe6a4dc18a58f7628ad4509e535acc2c61c46475a"
+    },
+    {
+      "name": "absd-preview-3-boot-sources.tar",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-boot-sources.tar",
+      "bytes": 48445440,
+      "sha256": "6e436244c2a0e22822a58960aa7905a65fd1cdc1ab2383ac8c9220764f1a52d5"
+    },
+    {
+      "name": "absd-preview-3-kernel-rust-source.json",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-kernel-rust-source.json",
+      "bytes": 7678,
+      "sha256": "db345b391426bbe335c3904131f3a68ae24ca792b06f5410d6913da31aebc170"
+    },
+    {
+      "name": "absd-preview-3-operator.tar.gz",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-operator.tar.gz",
+      "bytes": 13066764,
+      "sha256": "8786f6262975cb395e6b7a613016bb38b4ddc59b4fda9f9e9ad7666ca1107630"
+    },
+    {
+      "name": "absd-preview-3-source.tar.gz",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-source.tar.gz",
+      "bytes": 9006872,
+      "sha256": "2b6a78b9bb217a0894fb7c1c3943e6598c35d909dd499f9f2b192eaacfde4f5d"
+    },
+    {
+      "name": "absd-preview-3-stock-c-notices.tar",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-stock-c-notices.tar",
+      "bytes": 8857600,
+      "sha256": "0bd402d70d1396fc7e6871c34c9294cc06627adfd2fc4fb6cd0b8274c41465d9"
+    },
+    {
+      "name": "absd-preview-3-stock-core-notices.tar",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-stock-core-notices.tar",
+      "bytes": 1935360,
+      "sha256": "4cef6caa0e360f7b12a0214e5287f5a187fc2e3b7686a34879e6d8710156c446"
+    },
+    {
+      "name": "absd-preview-3-stock-rust-notices.tar",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-stock-rust-notices.tar",
+      "bytes": 2508800,
+      "sha256": "bf7ae89e47b048f104a4966906c11d8cc8f682fdeb84f93cd3663b6ce185fd1c"
+    },
+    {
+      "name": "absd-preview-3-worker-cargo-notices.tar",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/absd-preview-3-worker-cargo-notices.tar",
+      "bytes": 1146880,
+      "sha256": "1b70ef02b6d094f42237fd17b4de4dea956a0dce3125f6f58c8675a60dc23b42"
+    },
+    {
+      "name": "rust-src-1.95.0.tar.xz",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/rust-src-1.95.0.tar.xz",
+      "bytes": 3827368,
+      "sha256": "67b09138c8db96afc4bbfc69ea771ac9a091fd777698acb43f6dfd9fb7dea363"
+    },
+    {
+      "name": "rust-src-1.98.0.tar.xz",
+      "url": "https://github.com/unpingable/absd/releases/download/absd-preview-3/rust-src-1.98.0.tar.xz",
+      "bytes": 5741336,
+      "sha256": "0e977492aed5ff137815bf9b4b796e8a85b80fb2367ed64e82d5c5839870f2bf"
+    }
+  ],
+  "sums_sha256": "016e3fdf2b9345df1e04bc2ee4e4bf18afe5cd81330cd074eb55cd43620e9831",
+  "kit": {
+    "name": "absd-preview-3-operator.tar.gz",
+    "sums_sha256": "c211eab7ee3a1f096e84cbb6dd26acd9c15d422b2016d8abff9ccecf33f3421e"
+  },
+  "limitations": [
+    "Physical hardware qualification is not yet established.",
+    "No rehearsal of these exact media is recorded in this manifest. Use by a reader without help is unverified.",
+    "QEMU operator/core. Native C compiler and host SDK are outside this kit.",
+    "This product includes software developed at Cygnus Support, Inc.",
+    "This product includes software developed by the University of California, Berkeley and its contributors",
+    "This product includes software developed by the University of California, Berkeley.",
+    "Naming an organisation acknowledges its work; it does not imply that it endorses ABSD.",
+    "Experimental absd-preview-3; this is not for production, and there are no stability or security guarantees.",
+    "The documented preview boot path uses local QEMU TCG, SeaBIOS and an IDE disk.",
+    "An unclean stop can require recovery before writable operation resumes; the guide does not cover it.",
+    "https-fetch takes its TLS randomness from the CPU's RDRAND instruction, which is not a production entropy claim.",
+    "No reconstruction from the published source archive alone was run, and nobody outside the project has reproduced the build. Byte-for-byte reproduction is not claimed."
+  ],
+  "works": [
+    "Boots under QEMU 8.2 TCG on an Ubuntu 24.04 x86-64 host with the release helper; no compiler or source checkout is needed.",
+    "Enrolls your own ed25519 key during machine creation and serves the single operator over stock OpenSSH. The login command ignores your SSH configuration, agent and system known-hosts list, and accepts only the host key the helper read from the guest's console.",
+    "The shell's line editor has Ctrl-K, command-name completion with Tab, and history search with Ctrl-R. man pages its output through more.",
+    "The disk carries 80 commands, among them make, patch, diff, sed, find, tar, rg, more, sponge, sysinfo, why and logs.",
+    "Files and the SSH host key persist across clean shutdown and reboot.",
+    "What was rehearsed: a script typed the guide's commands against these exact files under QEMU 8.2.2 with TCG: the digest check and verification, the optional source-list check, enrollment, two boots with the same host key and strict host-key logins, an ed edit kept across the reboot, two clean ACPI S5 shutdowns and disposal. Tab completion and history search are covered by the SSH test matrix of the source tuple, not by that rehearsal. Use by an outside reader without help is unverified, and no rehearsal of the public download has run."
+  ],
+  "not_in_preview": [
+    "Physical hardware of any kind.",
+    "Outbound network connections. An HTTPS fetch client, https-fetch, is installed but not provisioned: this disk has no network grant, no pinned issuer and no server list for it, so it refuses every URL. It does not use a public certificate store.",
+    "A C compiler in the guest (/bin/cc is absent) and a host development kit.",
+    "Upgrading from Developer Preview 2; a new preview means a new machine.",
+    "getopts, local and command builtins in absd-sh, and path, option and variable completion; Tab completes command names only.",
+    "KVM, more than one CPU, and recovery after a crash."
+  ],
+  "first_party_source": {
+    "tag": "absd-preview-3",
+    "commit": "b58d22614bba7ba79beee5b6c426311cc38c6fac",
+    "tree": "7a7b38d05d01f1bf6abf7663934b1ed0d2cd49d6",
+    "source_manifest_sha256": "394e281baafc02a1cf9567d4516210df5a5a96b776f6d7b50e8f7f1243d5520f",
+    "kernel_commit": "0046112efdd8d38f17d119a19dbefcd83058ff81",
+    "platform_commit": "be522e9f98002e572be909916d631605489676a9"
+  }
+}
