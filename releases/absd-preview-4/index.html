@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABSD Developer Preview 4 — ABSD</title>
+<meta name="description" content="What works, what does not, and how to try ABSD Developer Preview 4 under QEMU.">
+<link rel="canonical" href="https://absd.dev/releases/absd-preview-4/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABSD">
+<meta property="og:title" content="ABSD Developer Preview 4 — ABSD">
+<meta property="og:description" content="What works, what does not, and how to try ABSD Developer Preview 4 under QEMU.">
+<meta property="og:url" content="https://absd.dev/releases/absd-preview-4/">
+<meta property="og:image" content="https://absd.dev/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ABSD, an experimental capability-based operating system: the trilobite emblem and an SSH session on Developer Preview 3.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://absd.dev/og-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" role="banner">
+<a class="wordmark" href="/">ABSD</a>
+<nav aria-label="Site"><ul><li><a href="/try/">Try</a></li><li><a href="/status/">Status</a></li><li><a href="/design/">Design</a></li><li><a href="/manual/">Manual</a></li><li><a href="/hardware/">Hardware</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/research/">Research</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/unpingable/absd">Source</a></li></ul></nav>
+</header>
+<main id="main" role="main">
+<h1>ABSD Developer Preview 4</h1>
+<p>Other developer previews: <a href="/releases/absd-preview-2/">ABSD Developer Preview 2</a> · <a href="/releases/absd-preview-3/">ABSD Developer Preview 3</a> · <a href="/releases/absd-preview-rc1/">ABSD Developer Preview 1</a>.</p>
+<p>A binary developer preview for QEMU on a Linux x86-64 host: kernel <code>54a0a9efa0c1</code>,
+platform <code>c8df1ee5cb27</code>. Unsigned.
+Standing: <strong>published</strong>. Not yet reached: outsider-passed. Stages, in order: built, offline-boot-tested, qualified, release-authorized, published, outsider-passed.</p>
+<h2 id="works">What works</h2>
+<ul><li>Boots under QEMU 8.2 TCG on an Ubuntu 24.04 x86-64 host with the release helper; no host compiler or source checkout is needed.</li><li>Enrolls your own ed25519 key during machine creation and serves the single operator over stock OpenSSH. The login command ignores your SSH configuration, agent and system known-hosts list, and accepts only the host key the helper read from the guest&#x27;s console.</li><li>A C compiler in the guest: cc compiles and links C programs against Picolibc and ABSD&#x27;s own C library. The guide writes a small program with ed, compiles and runs it, and runs it again after a reboot. The toolchain&#x27;s notices are under /share/absd-clang/notices/ on the disk, and its corresponding source is in the release.</li><li>The disk carries 86 commands. New in this preview: cc, access (show, or run a command with a narrower view of the filesystem), du, realpath, top and fetch.</li><li>absd-sh gains return in functions and dot files. At the shell prompt, Ctrl-K erases to the end of the line; man absd-sh lists the other editing keys.</li><li>Files, the C source and the compiled program, and the SSH host key persist across clean shutdown and reboot.</li><li>What was rehearsed: a script typed the guide&#x27;s commands against these exact files under QEMU 8.2.2 with TCG on Ubuntu 24.04: the digest check and verification, the source-list check, enrollment, two boots with the same host key and strict host-key logins, an ed edit, compiling and running the C program, the edited file, the C source and the executable kept across the reboot, a second compile after the reboot, two clean ACPI S5 shutdowns and disposal. Separately, an AI agent given only the download and the guide followed the guide on the same files. Use by an outside human reader without help is unverified.</li></ul>
+<h2 id="not-in-preview">What is not in this preview</h2>
+<ul><li>Physical hardware of any kind.</li><li>Outbound network connections. The disk carries no network policy (net-access.conf(5)), so every network request, including every https-fetch URL, is refused at admission before a packet is sent. https-fetch is built with its root store compiled in; the missing network policy, not missing trust, is what refuses it.</li><li>A host development kit.</li><li>Upgrading from Developer Preview 3; a new preview means a new machine.</li><li>read, trap, exec, eval, wait, local, getopts, ulimit, umask, jobs, fg and bg in absd-sh, and background jobs.</li><li>KVM and more than one CPU.</li></ul>
+<h2 id="how">How to try it</h2>
+<p>Follow <a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/QUICKSTART.md">QUICKSTART.md</a> from the release (the same bytes, as sealed:
+<a href="/releases/absd-preview-4/QUICKSTART.md">copy on this site</a>). Download <code>SHA256SUMS</code>, <code>SHA256SUMS.source</code>,
+<code>QUICKSTART.md</code> and <code>absd-preview-4-operator.tar.gz</code> (36,070,445 bytes) into one directory.
+The guide's first command checks <code>SHA256SUMS</code> against a digest obtained apart from the download.
+That digest is:</p>
+<p><code class="digest">7741dd95eba8ffc85a3d57f1be6d675e2c15298728220011c5e405e2ba1913f1</code></p>
+<p>The same command then checks the downloaded files against that list, unpacks the kit, checks the kit's own list
+and runs <code>python3 absd-try.py verify .</code>; each step runs only if the one before it succeeded.
+After that you create a machine with your own new key, boot it, and log in over SSH.</p>
+<p>The other 27 files are the source and notice archives listed in <code>SHA256SUMS.source</code>
+(381,988,309 bytes together). They are not needed to run the preview.</p>
+<h3 id="host-tools">Host tools</h3>
+<p>Use an Ubuntu 24.04 x86-64 host with QEMU 8.2, Python 3.11 or newer, the OpenSSH client and GNU coreutils:
+<code>sudo apt-get install qemu-system-x86 python3 openssh-client coreutils</code>.
+The guide uses <code>--accel tcg</code>, QEMU's software emulation, which is what the kit was tested with.
+KVM is outside this preview. Newer QEMU versions are untested; the helper does not check the QEMU version,
+so it does not refuse them.</p>
+<h3 id="headless">Headless boot and SSH</h3>
+<p>The guest runs without a graphical display. Keep <code>absd-try.py boot</code> running in one host terminal.
+After it prints <code>READY</code>, check the host-key fingerprint as the guide says and use the printed SSH command
+in a second terminal on the same host. On a remote host, use two SSH sessions to that host for these terminals;
+the guide's <code>127.0.0.1</code> address refers to that host.</p>
+<p>Matching first-party ABSD source for ABSD Developer Preview 4 is <a href="https://github.com/unpingable/absd/tree/absd-preview-4">published with this release</a>. Read the <a href="https://github.com/unpingable/absd/blob/707914f40da9937cce4aff35214529f42e757ae8/README.md">reconstruction instructions and limits</a> for the exact component revisions and curated edits. The binary manifest has no source_commit; this separate source association does not establish byte-for-byte independent reproduction.</p><p>Source commit <code>707914f40da9937cce4aff35214529f42e757ae8</code>; source-manifest SHA-256 <code>70c323d173862610415ea5af91dc414623e31a54409f97a79f1796d738a27341</code>. Boot-component corresponding source and binary licence notices are listed with the files below.</p>
+<h2 id="files">Files</h2>
+<p>Every address is the tagged release asset; nothing here follows a moving pointer.</p>
+<table>
+<thead><tr><th>File</th><th>SHA-256</th><th>Bytes</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/NATIVE-C-AUDIT.txt"><code>NATIVE-C-AUDIT.txt</code></a></td><td><code class="digest">fd98861053ea09a9a6abe94e02d37cd2234e6167dd5f2a2a5c6e3ed31dce1a1a</code></td><td>1066</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/QUICKSTART.md"><code>QUICKSTART.md</code></a></td><td><code class="digest">9a962f22286b9438bde4658610a2dce16e769e9c23690707750df5ece3d2d796</code></td><td>8627</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/RELEASE-SET.json"><code>RELEASE-SET.json</code></a></td><td><code class="digest">40a73b60245e28a8686e256d25a0edd3237900280924d16c1300f4a0dbda0883</code></td><td>12049</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/SHA256SUMS.source"><code>SHA256SUMS.source</code></a></td><td><code class="digest">cfb70a675d19a359b580528610d2dc03b152ffa5dbb43a7d1ee8cf37dff95fb8</code></td><td>2541</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-boot-sources.tar"><code>absd-preview-4-boot-sources.tar</code></a></td><td><code class="digest">8c5817c009aaa4e18fa860f9e1d195574c3ec6789153322be3ce0a353f11842e</code></td><td>48445440</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-kernel-rust-source.json"><code>absd-preview-4-kernel-rust-source.json</code></a></td><td><code class="digest">28ed4bc4930ffefbf92f3ec26cf1ab5505745f3faa133988f7005cb53597f2bf</code></td><td>7678</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-operator.tar.gz"><code>absd-preview-4-operator.tar.gz</code></a></td><td><code class="digest">cc859631763ed3bee293595a1eb39bfe566a1e07a55a3e7ecc53999ef2c3a402</code></td><td>36070445</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-source.tar.gz"><code>absd-preview-4-source.tar.gz</code></a></td><td><code class="digest">081215ad64d005855dd3b6cfc49ee2b128d0b6fb362a824c1ab1d4906119b322</code></td><td>17330607</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-stock-c-notices.tar"><code>absd-preview-4-stock-c-notices.tar</code></a></td><td><code class="digest">b65f785a586bc668d0da80256e3cb7a43f6f0cd8e0c451032bee1249cca713a2</code></td><td>8857600</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-stock-core-notices.tar"><code>absd-preview-4-stock-core-notices.tar</code></a></td><td><code class="digest">71003229fe16ad45fad30b2bd612db27b4ad64df9621e646ad7bc2de1cdf6b88</code></td><td>2170880</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-stock-rust-notices.tar"><code>absd-preview-4-stock-rust-notices.tar</code></a></td><td><code class="digest">b3e9e06e627707e908b22717105914e6c5bae897bab415ade8e4ce3612f9a4b7</code></td><td>2508800</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/absd-preview-4-worker-cargo-notices.tar"><code>absd-preview-4-worker-cargo-notices.tar</code></a></td><td><code class="digest">5cc3d6e79fa0ceab43443b4c74e5926145fa0f8e8423d057f0a4c19c60cff1b3</code></td><td>1146880</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/block-buffer-0.10.4.crate"><code>block-buffer-0.10.4.crate</code></a></td><td><code class="digest">3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71</code></td><td>10538</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/cfg-if-1.0.4.crate"><code>cfg-if-1.0.4.crate</code></a></td><td><code class="digest">9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801</code></td><td>9360</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/cpufeatures-0.2.17.crate"><code>cpufeatures-0.2.17.crate</code></a></td><td><code class="digest">59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280</code></td><td>13466</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/crypto-common-0.1.7.crate"><code>crypto-common-0.1.7.crate</code></a></td><td><code class="digest">78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a</code></td><td>9619</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/digest-0.10.7.crate"><code>digest-0.10.7.crate</code></a></td><td><code class="digest">9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292</code></td><td>19557</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/generic-array-0.14.7.crate"><code>generic-array-0.14.7.crate</code></a></td><td><code class="digest">85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a</code></td><td>15950</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/getrandom-0.4.3.crate"><code>getrandom-0.4.3.crate</code></a></td><td><code class="digest">300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099</code></td><td>52437</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/libc-0.2.189.crate"><code>libc-0.2.189.crate</code></a></td><td><code class="digest">3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2</code></td><td>851502</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/llvm-project-18.1.8.src.tar.xz"><code>llvm-project-18.1.8.src.tar.xz</code></a></td><td><code class="digest">0b58557a6d32ceee97c8d533a59b9212d87e0fc4d2833924eb6c611247db2f2a</code></td><td>132067260</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/llvm-toolchain-18_18.1.3-1ubuntu1.debian.tar.xz"><code>llvm-toolchain-18_18.1.3-1ubuntu1.debian.tar.xz</code></a></td><td><code class="digest">7063d88002765b53e8efd42e75d4027f873d78c0c4ec51817b92e17e1c327a08</code></td><td>162708</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/llvm-toolchain-18_18.1.3-1ubuntu1.dsc"><code>llvm-toolchain-18_18.1.3-1ubuntu1.dsc</code></a></td><td><code class="digest">1775aeccdacc7c5c016b1ddbb2e2ebe5ea1fd308b48e6f0511d256922fdf2537</code></td><td>8420</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/llvm-toolchain-18_18.1.3.orig.tar.xz"><code>llvm-toolchain-18_18.1.3.orig.tar.xz</code></a></td><td><code class="digest">ddf2448d682adbfb4a57aa7ac45219cc00aef6ae9ce2fabd8598fa1cc97d26c4</code></td><td>155361864</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/picolibc-1.8.12.tar.xz"><code>picolibc-1.8.12.tar.xz</code></a></td><td><code class="digest">64e8c412e1c40fa6eb1a72d2b5cdbcbfe6ceca4cbea454edbad54557ffc747fa</code></td><td>3205620</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/rust-src-1.95.0.tar.xz"><code>rust-src-1.95.0.tar.xz</code></a></td><td><code class="digest">67b09138c8db96afc4bbfc69ea771ac9a091fd777698acb43f6dfd9fb7dea363</code></td><td>3827368</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/rust-src-1.98.0.tar.xz"><code>rust-src-1.98.0.tar.xz</code></a></td><td><code class="digest">0e977492aed5ff137815bf9b4b796e8a85b80fb2367ed64e82d5c5839870f2bf</code></td><td>5741336</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/sha2-0.10.9.crate"><code>sha2-0.10.9.crate</code></a></td><td><code class="digest">a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283</code></td><td>29271</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/typenum-1.20.1.crate"><code>typenum-1.20.1.crate</code></a></td><td><code class="digest">b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20</code></td><td>105479</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/version_check-0.9.5.crate"><code>version_check-0.9.5.crate</code></a></td><td><code class="digest">0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a</code></td><td>15554</td></tr>
+<tr><td><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/SHA256SUMS"><code>SHA256SUMS</code></a></td><td><code class="digest">7741dd95eba8ffc85a3d57f1be6d675e2c15298728220011c5e405e2ba1913f1</code></td><td>261</td></tr>
+</tbody>
+</table>
+<p><a href="https://github.com/unpingable/absd/releases/download/absd-preview-4/SHA256SUMS">SHA256SUMS</a>
+(sha256 <code class="digest">7741dd95eba8ffc85a3d57f1be6d675e2c15298728220011c5e405e2ba1913f1</code>) · <a href="/releases/absd-preview-4/MANIFEST.toml">the manifest inside the kit</a> ·
+<a href="/releases/absd-preview-4/SHA256SUMS">checksums</a> ·
+<a href="/releases/absd-preview-4/KIT.SHA256SUMS">the kit's own checksums</a> ·
+<a href="/releases/absd-preview-4/SHA256SUMS.source">source checksums</a> (copies on this site)</p>
+<h2 id="limits">Limits</h2>
+<p>These limitations are quoted from the release's MANIFEST.toml, written before publication; the release was published on 2026-12-10.</p>
+<ul><li>Physical hardware qualification is not yet established.</li><li>No rehearsal of these exact media is recorded in this manifest. Use by a reader without help is unverified.</li><li>QEMU operator/core with the guest C compiler. The host SDK is outside this kit.</li><li>This product includes software developed at Cygnus Support, Inc.</li><li>This product includes software developed by the University of California, Berkeley and its contributors</li><li>This product includes software developed by the University of California, Berkeley.</li><li>Naming an organisation acknowledges its work; it does not imply that it endorses ABSD.</li><li>ACKNOWLEDGEMENT ccadb-root-store: The root store data comes from the Common CA Database (CCADB) and is used under CDLA-Permissive-2.0 and the CCADB Data Usage Terms. Its use implies no endorsement by the CCADB or its contributors.</li></ul>
+<p>Added on this site:</p>
+<ul><li>Experimental absd-preview-4; this is not for production, and there are no stability or security guarantees.</li><li>The documented preview boot path uses local QEMU TCG, SeaBIOS and an IDE disk.</li><li>man and more do not page in an interactive SSH session in this preview: they print the whole page and return to the prompt, so the guide&#x27;s Space, Enter and q paging keys do not apply. Read a long manual page in parts with man NAME | head -n 40 or man NAME | tail -n 40. This is a regression from Developer Preview 3, filed as absd-coord #317.</li><li>absd-sh: a trailing backslash does not continue a command, contrary to absd-sh(1); enter the command on one line. Developer Preview 3 behaves the same. Filed as absd-coord #318.</li><li>ed on a file that does not exist yet, as in the guide&#x27;s ed hello.c, prints ? when it starts and exits with status 1, which absd-sh reports. The file is still written by w; the guide does not mention the message.</li><li>Correction to the sealed guide: its words &quot;no trusted server&quot; are inaccurate for this disk. https-fetch has its root store compiled in, the Mozilla web roots from webpki-roots; what refuses every request is the missing network policy. The https-fetch(1) manual page describes a default network policy that this disk does not ship.</li><li>An unclean stop can require recovery before writable operation resumes; the guide does not cover it.</li><li>https-fetch takes its TLS randomness from the CPU&#x27;s RDRAND instruction, which is not a production entropy claim.</li><li>The operator disk image is not bit-for-bit reproducible: the guest picks a random filesystem id when it formats the disk. Byte-level provenance of the Picolibc archive members and independent reconstruction of every shipped compiler binary are unverified. Nobody outside the project has reproduced the build, and byte-for-byte reproduction is not claimed.</li></ul>
+<h2 id="evidence">Evidence</h2>
+<ul><li>published: <a href="https://github.com/unpingable/absd/releases/tag/absd-preview-4">ABSD Developer Preview 4 release</a></li></ul>
+</main>
+<footer class="site" role="contentinfo">
+<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="https://github.com/unpingable/absd">source</a> is public under Apache-2.0 (source release <code>absd-preview-20261010</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
+<p>Facts on this site are stated as of <a href="/evidence/">milestone/general-usability-qemu-20260927</a> (kernel 1983172, platform ff025b1) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>
+</footer>
+</body>
+</html>

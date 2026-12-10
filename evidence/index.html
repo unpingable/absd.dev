@@ -149,7 +149,8 @@
 <li>One CPU; one operator identity (several sessions are not several users); 16 processes system-wide.</li>
 <li>Uploads take about 45 to 60 s per MiB under TCG.</li>
 <li>An interrupted command's children keep running; a later shutdown then ends in an unreaped stop (QEMU status 71) after the file server has committed.</li>
-<li>No update or rollback of an installed image; no fork, signals, threads, kernel sockets, IPv6, DNS, DHCP, outbound networking, dynamic linking, C programs, or Linux binaries.</li>
+<li>No update or rollback of an installed image; no fork, signals, threads, kernel sockets, IPv6, DNS, DHCP, outbound networking, dynamic linking, or Linux binaries.</li>
+<li>No C programs at this milestone. That limit is the milestone's, not Developer Preview 4's: Developer Preview 4 ships a C compiler, <code>cc</code>, in the guest.</li>
 </ul>
 </dd>
 
