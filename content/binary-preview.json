@@ -7,11 +7,17 @@
   "kernel_commit": "54a0a9efa0c1f8d7711d3307a255adc17bb4619a",
   "platform_commit": "c8df1ee5cb27ada86cf8aab36eeeef3a80d4ea94",
   "utils_commit": "4606e24a1bcf4296222e881a18d5637460711be2",
-  "release_date": "2026-12-09",
-  "state": "draft",
+  "release_date": "2026-12-10",
+  "state": "published",
   "signature": "unsigned",
-  "qualification": "built",
-  "evidence": [],
+  "qualification": "published",
+  "evidence": [
+    {
+      "level": "published",
+      "label": "ABSD Developer Preview 4 release",
+      "url": "https://github.com/unpingable/absd/releases/tag/absd-preview-4"
+    }
+  ],
   "assets": [
     {
       "name": "NATIVE-C-AUDIT.txt",
@@ -235,5 +241,12 @@
     "read, trap, exec, eval, wait, local, getopts, ulimit, umask, jobs, fg and bg in absd-sh, and background jobs.",
     "KVM and more than one CPU."
   ],
-  "first_party_source": null
+  "first_party_source": {
+    "tag": "absd-preview-4",
+    "commit": "707914f40da9937cce4aff35214529f42e757ae8",
+    "tree": "427914ff30071f1d5b34d184a43f8ba0df3a6755",
+    "source_manifest_sha256": "70c323d173862610415ea5af91dc414623e31a54409f97a79f1796d738a27341",
+    "kernel_commit": "54a0a9efa0c1f8d7711d3307a255adc17bb4619a",
+    "platform_commit": "c8df1ee5cb27ada86cf8aab36eeeef3a80d4ea94"
+  }
 }
