@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Render the 1200x630 social preview card (src/static/og-card.png).
 
-The terminal lines are verbatim from one SSH session of the Developer Preview 3
-release rehearsal (2026-11-28, terminal T4): a script typing the guide's
-commands against the published absd-preview-3 files under QEMU TCG. The
-session's last prompt is cut at the cursor. Rerun after
+The terminal lines are verbatim from one SSH session of the Developer Preview 4
+native-plan rehearsal (2026-12-09, run 07, first boot): a script typing the
+guide's commands against the exact absd-preview-4 release files under QEMU
+TCG. The card shows the login banner and the session's native C compile and
+run; the lines in between (editing two files with ed) are omitted, not
+altered. The session's last prompt is cut at the cursor. Rerun after
 changing the copy: python3 -I scripts/make-og-card.py
 """
 import pathlib
@@ -28,14 +30,12 @@ TRANSCRIPT = [
     ("", "  / _ \\ |  _ \\___ \\| | | |"),
     ("", " / ___ \\| |_) |__) | |_| |"),
     ("", "/_/   \\_\\____/____/|____/"),
-    ("", "Release: absd-preview-3"),
+    ("", "Release: absd-preview-4"),
     ("", "Authority is not ambient."),
     ("", ""),
-    ("absd$ ", "ls /bin/https-fetch"),
-    ("", "/bin/https-fetch"),
-    ("absd$ ", "net https-fetch https://example.invalid/x x"),
-    ("", "https-fetch: /etc/https-fetch.conf: ABSD path not found"),
-    ("", "absd-sh: https-fetch: exit status 1"),
+    ("absd$ ", "cc hello.c -o hello"),
+    ("absd$ ", "./hello"),
+    ("", "preview4-native-c-ok"),
     ("absd$ ", ""),
 ]
 
@@ -62,7 +62,7 @@ def main():
     sub = font("DejaVuSans.ttf", 25)
     d.text((60, 206), "An experimental capability-based", font=sub, fill=CORAL)
     d.text((60, 240), "operating system", font=sub, fill=CORAL)
-    d.text((60, 284), "absd.dev  ·  Developer Preview 3", font=font("DejaVuSansMono.ttf", 18), fill=TEAL)
+    d.text((60, 284), "absd.dev  ·  Developer Preview 4", font=font("DejaVuSansMono.ttf", 18), fill=TEAL)
 
     # Terminal panel, bottom.
     px0, py0, px1, py1 = 56, 330, W - 56, H - 36
