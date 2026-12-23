@@ -257,8 +257,8 @@ class PreviewSelection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source components disagree"):
             bp.check_record(self.record, SOURCE_ID)
 
-    def test_current_preview4_inputs_pass_with_their_sealed_bytes(self):
-        record, files = bp.load(ROOT, SOURCE_ID)
+    def test_retained_preview4_inputs_pass_with_their_sealed_bytes(self):
+        record, files = next(b for b in bp.load_archives(ROOT, SOURCE_ID, bp.load(ROOT, SOURCE_ID)[0]) if b[0]["tag"] == "absd-preview-4")
         self.assertEqual(record['tag'], 'absd-preview-4')
         self.assertEqual(record['sums_sha256'], sha(files['SHA256SUMS']))
         self.assertEqual({name: sha(data) for name, data in files.items()}, {
@@ -270,7 +270,7 @@ class PreviewSelection(unittest.TestCase):
         })
 
     def test_preview4_record_states_the_disk_s_network_and_compiler(self):
-        record, _ = bp.load(ROOT, SOURCE_ID)
+        record, _ = next(b for b in bp.load_archives(ROOT, SOURCE_ID, bp.load(ROOT, SOURCE_ID)[0]) if b[0]["tag"] == "absd-preview-4")
         text = json.dumps(record)
         # The sealed guide's "no trusted server" is corrected, never repeated
         # as fact; the disk has no network policy and refuses at admission.
@@ -314,6 +314,28 @@ class PreviewSelection(unittest.TestCase):
                 self.record['first_party_source'] = value
                 with self.assertRaisesRegex(ValueError, 'published Preview 2 requires matching source'):
                     bp.check_record(self.record, SOURCE_ID)
+
+    def test_published_tour_matches_download_and_retires_on_selection_change(self):
+        import build
+        record, inputs = build.BINARY
+        outputs = build.binary_outputs()
+        home = build.layout("/", "ABSD", "description", "")
+        self.assertIn("ABSD Developer Preview 5", home)
+        self.assertIn("/preview-5/santa-trilobite.jpeg", home)
+        tour = outputs["preview-5/index.html"]
+        self.assertIn(b"Download Preview 5", tour)
+        self.assertIn(b"/preview-5/editor.png", tour)
+        self.assertIn(b"/preview-5/", outputs["try/index.html"])
+        for asset in record["assets"]:
+            self.assertIn(asset["url"].encode(), outputs["try/index.html"])
+        with self.assertRaises(ValueError):
+            bp.check_record(dict(record, assets=record["assets"][:1]), SOURCE_ID)
+        for changed in (dict(record, state="withdrawn"), self.record):
+            with patch.object(build, "BINARY", (changed, inputs)):
+                self.assertFalse(build.show_tour())
+                self.assertNotIn("preview-5/", build.layout("/", "ABSD", "description", ""))
+        with patch.object(build, "BINARY", None):
+            self.assertFalse(build.show_tour())
 
     def test_names_and_primary_download_are_release_pinned(self):
         import build
@@ -376,7 +398,7 @@ class PreviewSelection(unittest.TestCase):
         selected = bp.load(ROOT, SOURCE_ID)
         archived = bp.load_archives(ROOT, SOURCE_ID, selected[0])
         sizes = {record["tag"]: len(files["SHA256SUMS"]) for record, files in [selected] + archived}
-        self.assertEqual(sizes, {"absd-preview-4": 261, "absd-preview-3": 261, "absd-preview-2": 1054,
+        self.assertEqual(sizes, {"absd-preview-5": 189, "absd-preview-4": 261, "absd-preview-3": 261, "absd-preview-2": 1054,
                                  "absd-preview-rc1": 1107})
         with patch.object(build, "BINARY", selected), \
              patch.object(build, "BINARY_ARCHIVES", archived):
@@ -425,9 +447,21 @@ class SourcePathUnchanged(unittest.TestCase):
         self.assertIsNone(record["binary_preview"])
         self.assertEqual(record["schema_version"], 1)
 
+    def test_preview5_manifest_and_archives_are_bound(self):
+        record, files = bp.load(ROOT, SOURCE_ID)
+        self.assertEqual(record["tag"], "absd-preview-5")
+        self.assertEqual(sha(files["system/SOURCE-MANIFEST.toml"]),
+                         record["first_party_source"]["source_manifest_sha256"])
+        for field in ("sums_sha256", "first_party_source"):
+            altered = dict(record)
+            altered[field] = ("0" * 64 if field == "sums_sha256" else
+                              dict(record[field], source_manifest_sha256="0" * 64))
+            with self.assertRaises(ValueError):
+                bp.verify(altered, bp.input_dir(ROOT, record), SOURCE_ID)
+
     def test_source_validator_still_refuses_the_binary_only_manifest(self):
-        current = json.loads(bp.record_path(ROOT).read_text())
-        for record in (preview1_record(), current):
+        kit = json.loads((ROOT / "content/binary-preview/absd-preview-4.json").read_text())
+        for record in (preview1_record(), kit):
             with self.subTest(tag=record["tag"]):
                 data = (bp.input_dir(ROOT, record) / "MANIFEST.toml").read_bytes()
                 reference = json.loads((ROOT / "scripts/testdata/schema1-rendering-v1.json").read_text())

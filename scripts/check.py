@@ -426,13 +426,16 @@ def check_binary_only(linked):
         served = SITE / "releases" / tag / name
         if served.is_file() and served.read_bytes() != data:
             fail(f"/releases/{tag}/{name}", "served bytes differ from the sealed input")
-    served = SITE / "releases" / tag / "QUICKSTART.md"
-    if not served.is_file() or hashlib.sha256(served.read_bytes()).hexdigest() != assets["QUICKSTART.md"]["sha256"]:
+    guide = "system/QUICKSTART.md" if tag == "absd-preview-5" else "QUICKSTART.md"
+    served = SITE / "releases" / tag / guide
+    expected = (hashlib.sha256(files[guide]).hexdigest() if tag == "absd-preview-5"
+                else assets["QUICKSTART.md"]["sha256"])
+    if not served.is_file() or hashlib.sha256(served.read_bytes()).hexdigest() != expected:
         fail(f"/releases/{tag}/QUICKSTART.md", "served guide is not the sealed QUICKSTART.md")
     text = (SITE / "try" / "index.html").read_text()
     if record["state"] != "withdrawn":
         needed = [html.escape(tag), html.escape(build.HARDWARE_LIMIT), record["sums_sha256"],
-                  f'href="/releases/{tag}/QUICKSTART.md"', f'<strong>{html.escape(record["qualification"])}</strong>']
+                  f'href="/releases/{tag}/{guide}"', f'<strong>{html.escape(record["qualification"])}</strong>']
         for a in record["assets"]:
             needed += [a["url"], a["sha256"], str(a["bytes"])]
         for item in needed:

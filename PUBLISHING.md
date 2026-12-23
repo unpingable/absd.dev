@@ -376,3 +376,27 @@ HTTPS or any outbound connection.
 The sequence is Preview 3's: Preview 4 is selected as `draft` with no source
 association, and the source association, date and evidence are bound only
 after the tag and release are public.
+
+## Developer Preview 5
+
+The selector is content/binary-preview.json. Its source association points to
+the public release commit. The older schema 1 source record remains historical.
+The two versioned archives share one SHA256SUMS. Keep all three assets together.
+Keep the signed-off guide bytes under content/binary-preview/absd-preview-5
+and check them against content/preview-5/guides.json. Never put the installer
+or archives in Pages. The three historical kit formats remain separate.
+
+Run the normal generation and checks. To compare the guides with the actual
+archives and extracted recipient tree, run the following with a new directory
+outside the checkout and inputs.
+
+```sh
+python3 scripts/release-docs.py stage-preview5 --assets "$assets" --out "$review"
+```
+
+The comparison directory is for review only. Check the links on /try/ and
+/releases/absd-preview-5/, the command inventory and the DOOM guide. Verify
+the official downloads against the pinned checksum list. The festive image
+is shared by the release page and its social metadata. The About page keeps
+its original emblem. The editor capture is from an earlier development build.
+Preserve its dated caption and keep the published Preview 4 history intact.

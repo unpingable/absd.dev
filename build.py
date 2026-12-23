@@ -349,6 +349,11 @@ def source_values():
     return values
 
 
+def show_tour():
+    """Only the published Preview 5 selection enables its tour."""
+    return bool(BINARY and BINARY[0]["tag"] == "absd-preview-5" and BINARY[0]["state"] == "published")
+
+
 def binary_get_started():
     record = BINARY[0]
     esc = html.escape
@@ -392,6 +397,10 @@ def binary_notice():
 def binary_source_note(record):
     esc = html.escape
     source = record["first_party_source"]
+    if record["tag"] == "absd-preview-5" and record["state"] == "published":
+        return (f'<p>First-party <a href="{record["repository"]}/tree/{source["tag"]}">source snapshot</a> '
+                f'at <code>{source["commit"]}</code>. Keep the accompanying notices and sources in the system archive. '
+                'A complete bit-for-bit rebuild has not been demonstrated.</p>')
     correction = record.get("notices_correction")
     correction_note = ""
     if correction is not None:
@@ -464,6 +473,9 @@ def rc1_check_standing():
     if BINARY and BINARY[0]["first_party_source"] is not None:
         source = BINARY[0]["first_party_source"]
         url = BINARY[0]["repository"] + "/releases/tag/" + source["tag"]
+        if show_tour():
+            return (f'the <a href="{url}">release record</a> covers the installed preview. '
+                    'Independent builds matched the core commands and manuals. Three services and the kernel differed')
         if BINARY[0].get("kit"):
             # A kit release's notes say what was and was not run; they do not
             # report a clean-environment reconstruction.
@@ -499,6 +511,18 @@ def layout(url, title, description, body, h1_in_body=True, unlisted=False):
     source = source_values()
     full_title = f"{SITE}" if url == "/" else f"{title} — {SITE}"
     robots = '\n<meta name="robots" content="noindex">' if unlisted else ""
+    card, width, height = "og-card.png", 1200, 630
+    alt = "ABSD, an experimental capability-based operating system: the trilobite emblem and an SSH session on Developer Preview 4 compiling and running a C program."
+    social = ""
+    if show_tour() and url in ("/", "/preview-5/", "/doom/", "/try/", "/status/", "/releases/absd-preview-5/"):
+        if url == "/":
+            description = "ABSD Developer Preview 5. Install a Rust operating system, open the MWM desktop, compile C and play DOOM three ways. Native. Linux. DOS."
+            full_title = "ABSD Developer Preview 5"
+        card, width, height = "preview-5/santa-trilobite.jpeg", 1476, 672
+        alt = "The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background."
+        social = (f'<meta name="twitter:title" content="{html.escape(full_title)}">\n'
+                  f'<meta name="twitter:description" content="{html.escape(description)}">\n'
+                  f'<meta name="twitter:image:alt" content="{alt}">\n')
     nav = []
     for href, label in NAV:
         current = ' aria-current="page"' if url.startswith(href) else ""
@@ -518,12 +542,12 @@ def layout(url, title, description, body, h1_in_body=True, unlisted=False):
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{BASE}{url}">
-<meta property="og:image" content="{BASE}/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ABSD, an experimental capability-based operating system: the trilobite emblem and an SSH session on Developer Preview 4 compiling and running a C program.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{BASE}/og-card.png">
+<meta property="og:image" content="{BASE}/{card}">
+<meta property="og:image:width" content="{width}">
+<meta property="og:image:height" content="{height}">
+<meta property="og:image:alt" content="{alt}">
+{social}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}/{card}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -835,18 +859,71 @@ platform <code>{record["platform_commit"][:12]}</code>. Unsigned.
 """
 
 
+def preview5_commands(guide, manifest):
+    """Render the guide's task groups only if they describe the installed files."""
+    installed = re.findall(r"^file [0-9a-f]{64} /releases/absd-preview-5/bin/(\S+)$", manifest, re.M)
+    names = []
+    sections = []
+    table = guide.partition("## Find a program by task")[2].partition("\n## ")[0]
+    for task, group in re.findall(r"^\| ([^|\n]+) \| (`[^`\n]+`(?:, `[^`\n]+`)*) \|$", table, re.M):
+        commands = group[1:-1].split("`, `")
+        names.extend(commands)
+        entries = " · ".join(f"<code>{html.escape(name)}</code>" for name in commands)
+        sections.append(f"<details><summary>{html.escape(task)} ({len(commands)})</summary>"
+                        f"<p>{entries}</p></details>")
+    if len(names) != 96 or len(set(names)) != 96 or sorted(names) != sorted(installed):
+        raise ValueError("command inventory differs from the installation manifest")
+    return "\n".join(sections)
+
+
+def preview5_page(record, files):
+    tour = ROOT / "content/preview-5"
+    meta, body = parse_page(tour / "download.html")
+    commands = preview5_commands(files["system/CAPABILITIES.md"].decode(),
+                                 files["system/INSTALLED-MANIFEST"].decode())
+    rows = []
+    for asset in record["assets"]:
+        rows.append(f'<dt><a href="{asset["url"]}"><code>{asset["name"]}</code></a></dt>'
+                    f'<dd>{asset["bytes"]} bytes<br>SHA-256 <code>{asset["sha256"]}</code></dd>')
+    sums = binary_preview.base(record) + "SHA256SUMS"
+    block = ('<dl class="terms">' + "".join(rows) + '</dl>'
+             f'<p><a href="{sums}">Download SHA256SUMS</a> · unsigned · SHA-256 <code>{record["sums_sha256"]}</code></p>'
+             f'<p>Release state <strong>{record["qualification"]}</strong>. {HARDWARE_LIMIT}</p>')
+    body = body.replace("{{COMMANDS}}", commands).replace("{{ARCHIVES}}", block)
+    body = body.replace("{{SYSTEM_SHA}}", next(a["sha256"] for a in record["assets"] if a["name"].endswith("-system.tar.gz")))
+    body = body.replace("{{ISO_SHA}}", "16db26a7a1709e633a924f373d82c87cd074a1a606d36edddf5aacfba277a907")
+    body += binary_source_note(record) + '<p><a href="/status/#previews">Developer preview history</a></p>'
+    body = re.sub(r'href="(?![/#]|https:)', 'href="/releases/absd-preview-5/', body)
+    return meta, body
+
+
 def binary_outputs():
     """Site-relative path -> bytes for the binary-only preview."""
     if not BINARY:
         return {}
     record, files = BINARY
     outputs = {}
+    if show_tour():
+        tour = ROOT / "content/preview-5"
+        meta, body = parse_page(tour / "index.html")
+        outputs["preview-5/index.html"] = layout("/preview-5/", meta["title"], meta["description"], body).encode()
+        meta, body = parse_page(tour / "doom.html")
+        outputs["doom/index.html"] = layout("/doom/", meta["title"], meta["description"], body).encode()
+        outputs["preview-5/santa-trilobite.jpeg"] = (tour / "santa-trilobite.jpeg").read_bytes()
+        outputs["preview-5/editor.png"] = (tour / "editor.png").read_bytes()
     for binary in [BINARY, *BINARY_ARCHIVES]:
         item, inputs = binary
         tag = item["tag"]
         name = binary_preview.display_name(item)
         description = ("Withdrawn ABSD developer preview: read the release notice." if item["state"] == "withdrawn"
                        else f"What works, what does not, and how to try {name} under QEMU.")
+        if tag == "absd-preview-5" and item["state"] == "published":
+            meta, body = preview5_page(item, inputs)
+            for route in [f"releases/{tag}/"] + (["try/"] if tag == record["tag"] else []):
+                outputs[route + "index.html"] = layout("/" + route, "Try ABSD" if route == "try/" else meta["title"], meta["description"], body).encode()
+            outputs[f"releases/{tag}/RELEASE-NOTES.md"] = (ROOT / "RELEASE-NOTES-PREVIEW-5.md").read_bytes()
+            outputs.update({f"releases/{tag}/{key}": data for key, data in inputs.items()})
+            continue
         page = binary_page(binary)
         outputs[f"releases/{tag}/index.html"] = layout(f"/releases/{tag}/", name, description, page).encode("utf-8")
         if tag == record["tag"]:
@@ -945,12 +1022,27 @@ def main():
     replacements.update({"{{" + k + "}}": v for k, v in source_values().items()})
     replacements["{{RC1_SOURCE_STANDING}}"] = rc1_source_standing()
     replacements["{{RC1_CHECK_STANDING}}"] = rc1_check_standing()
+    replacements["{{NATIVE_SCOPE}}"] = (
+        'Preview 5 runs selected Linux programs under a supervisor and DOS programs inside DOSBox. General Unix and Linux compatibility is outside this preview. Keep your old disk and install on a blank one.' if show_tour() else
+        'The published previews do not run Unix or Linux binaries. Existing Unix or Linux software needs porting. The published developer previews have no staged upgrade or rollback; a newer preview requires a new machine.')
+    replacements["{{ADMIN_SCOPE}}"] = (
+        'with local sign-in and optional SSH in Preview 5.' if show_tour() else
+        'administered over SSH.')
+    replacements["{{DESKTOP_SCOPE}}"] = (
+        'Preview 5 includes the keyboard-driven MWM desktop under QEMU. The demonstrated Linux and DOS paths cover specific programs. Physical hardware remains unqualified.' if show_tour() else
+        'the published developer previews run only as a single-operator system under QEMU, and no desktop, physical hardware or foreign-binary support is claimed.')
+    replacements["{{PORT_SCOPE}}"] = (
+        'General-purpose Unix or Linux binary compatibility, beyond the tested programs —' if show_tour() else
+        'Running existing Unix or Linux software without porting;')
     pages = 0
     hidden = set()
     for page in sorted((SRC / "pages").rglob("index.html")):
         rel = page.parent.relative_to(SRC / "pages")
         url = "/" if str(rel) == "." else f"/{rel.as_posix()}/"
         meta, body = parse_page(page)
+        if "{{DEVELOPMENT}}" in body:
+            section = (ROOT / "content/preview-5" / (rel.name or "home")).with_suffix(".html")
+            body = body.replace("{{DEVELOPMENT}}", section.read_text() if show_tour() else "")
         for key, value in replacements.items():
             body = body.replace(key, value)
         leftover = re.search(r"\{\{[A-Z_]+\}\}", body)

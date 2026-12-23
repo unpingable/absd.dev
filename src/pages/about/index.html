@@ -2,7 +2,7 @@
 <!-- description: ABSD is an experimental operating system by James Beck, written in Rust, largely by AI coding agents under his direction. Why it exists, what it is and is not for, where the source is, its licence, and how contributions are handled. -->
 <h1>About</h1>
 
-<p>ABSD is an experimental operating system by James Beck. Its kernel and platform are written in Rust, with third-party programs and libraries under their own licences. Its published developer previews run as a single-operator system under QEMU, administered over SSH. They are not production-ready, and no physical hardware is supported; boots of development builds on physical machines are recorded as <a href="/hardware/#observations">observations</a>.</p>
+<p>ABSD is an experimental operating system by James Beck. Its kernel and platform are written in Rust, with third-party programs and libraries under their own licences. Its published developer previews run as a single-operator system under QEMU, {{ADMIN_SCOPE}} They are not production-ready, and no physical hardware is supported; boots of development builds on physical machines are recorded as <a href="/hardware/#observations">observations</a>.</p>
 <p>{{SOURCE_GET_STARTED}}</p>
 <p>The source is public at <a href="{{SOURCE_REPO}}">github.com/unpingable/absd</a>. Published releases are assembled from the repositories where development happens. A release describes its own capabilities and evidence; work on the development line does not change what that release supports. <a href="/status/">Status</a> and <a href="/evidence/">evidence</a> keep those distinctions.</p>
 
@@ -11,13 +11,13 @@
 <p>The ideas build on capability systems such as KeyKOS, EROS, seL4 and Zircon, and on crash-consistency research. The <a href="/research/program/">research program</a> describes the questions, method and prior work.</p>
 
 <h2 id="direction">Where it is going</h2>
-<p>ABSD aims to become a general-purpose operating system that can be used for ordinary computing, with authority, failure and durability explicit underneath. That is a direction, not a capability: the published developer previews run only as a single-operator system under QEMU, and no desktop, physical hardware or foreign-binary support is claimed.</p>
+<p>ABSD aims to become a general-purpose operating system that can be used for ordinary computing, with authority, failure and durability explicit underneath. That is a direction, not a capability: {{DESKTOP_SCOPE}}</p>
 <p>Native ABSD semantics are the specification. Unix-style behaviour is a personality implemented in userspace above the native interface, not the substrate. Linux binary compatibility, if built, is intended as a separate personality and is in no release. <a href="/design/#personality">Design: personality layers</a>.</p>
 
 <h2 id="for">What it is for</h2>
 <ul>
 <li>Studying how a small system behaves when authority, failure, and durability are stated explicitly and checked.</li>
-<li>Running as a single-operator specialist VM under QEMU, administered over SSH.</li>
+<li>Running as a single-operator specialist VM under QEMU, {{ADMIN_SCOPE}}</li>
 <li>A testbed for real programs whose storage and failure behaviour can be compared with their Linux builds.</li>
 </ul>
 
@@ -25,7 +25,7 @@
 <ul>
 <li>Running on physical hardware: physical hardware qualification is not yet established.</li>
 <li>Production use, multi-user systems, or anything that must stay up.</li>
-<li>Running existing Unix or Linux software without porting; see <a href="/compatibility/">compatibility</a>.</li>
+<li>{{PORT_SCOPE}} see <a href="/compatibility/">compatibility</a>.</li>
 <li>Replacing a BSD or Linux system.</li>
 </ul>
 

@@ -57,12 +57,13 @@ KIT_INPUTS = INPUTS + (SOURCE_SUMS, KIT_SUMS)
 KIT_OUTER = ("QUICKSTART.md", SOURCE_SUMS)
 # Releases whose source is published at the release's own tag and whose media
 # keep their plain names (operator.iso, not <id>-operator.iso).
-SAME_TAG = ("absd-preview-2", "absd-preview-3", "absd-preview-4")
+SAME_TAG = ("absd-preview-2", "absd-preview-3", "absd-preview-4", "absd-preview-5")
 ROLES = (("operator_iso", "operator.iso"), ("enroll_iso", "enroll.iso"), ("disk", "disk.img.xz"))
 PUBLIC_NAMES = {"absd-preview-rc1": "ABSD Developer Preview 1",
                 "absd-preview-2": "ABSD Developer Preview 2",
                 "absd-preview-3": "ABSD Developer Preview 3",
-                "absd-preview-4": "ABSD Developer Preview 4"}
+                "absd-preview-4": "ABSD Developer Preview 4",
+                "absd-preview-5": "ABSD Developer Preview 5"}
 
 
 def display_name(record):
@@ -191,6 +192,10 @@ def check_record(record, source_release_id):
             raise ValueError("binary-only preview: kit must name one .tar.gz release asset and its inner SHA256SUMS digest")
     # In a kit release the manifest, notices and helper are kit members:
     # verify() requires them of the kit's own checksum list.
+    if record["tag"] == "absd-preview-5":
+        if kit or names != {"absd-preview-5-system.tar.gz", "absd-preview-5-games.tar.gz"}:
+            raise ValueError("Preview 5 requires its exact system and games pair")
+        return
     for name in KIT_OUTER if kit else REQUIRED:
         if name not in names:
             raise ValueError(f"binary-only preview: missing release asset {name}")
@@ -344,6 +349,23 @@ def verify(record, directory, source_release_id):
     check_record(record, source_release_id)
     directory = pathlib.Path(directory)
     kit = record.get("kit")
+    if record["tag"] == "absd-preview-5":
+        pins = json.loads(regular(directory.parents[1] / "preview-5", "guides.json"))
+        inputs = {}
+        for path in directory.rglob("*"):
+            if path.is_symlink():
+                raise ValueError("unexpected link in Preview 5 guides")
+            if path.is_file():
+                inputs[path.relative_to(directory).as_posix()] = path.read_bytes()
+        if {key: digest(data) for key, data in inputs.items()} != pins:
+            raise ValueError("Preview 5 guide inventory or bytes changed")
+        sums = inputs["SHA256SUMS"]
+        if (digest(sums) != record["sums_sha256"] or
+                sums_lines(sums, "SHA256SUMS") != {a["name"]: a["sha256"] for a in record["assets"]}):
+            raise ValueError("Preview 5 archive checksum mismatch")
+        if digest(inputs["system/SOURCE-MANIFEST.toml"]) != record["first_party_source"]["source_manifest_sha256"]:
+            raise ValueError("Preview 5 source manifest mismatch")
+        return inputs
     inputs = KIT_INPUTS if kit else INPUTS
     if sorted(p.name for p in directory.iterdir()) != sorted(inputs):
         raise ValueError("binary-only preview: input directory must hold exactly " + ", ".join(inputs))

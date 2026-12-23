@@ -1,0 +1,56 @@
+<!-- title: Developer Preview 5 · Installation and downloads -->
+<!-- description: Install ABSD Developer Preview 5, explore 96 commands and play DOOM three ways. Includes native C tools, MWM and a software kit. -->
+<h1>ABSD Developer Preview 5</h1>
+<figure class="emblem" style="max-width:100%;margin:1.5rem 0"><img src="/preview-5/santa-trilobite.jpeg" width="1476" height="672" alt="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background."></figure>
+<p><strong>Merry Christmas from ABSD!</strong> You can play DOOM. Native. Linux. DOS. An operating system is also included.</p>
+<p>Install on a blank virtual disk, sign in at the console and open MWM. Compile a C program and install a calendar package. Restart to pick up your work. The <a href="system/CAPABILITIES.md">capability inventory</a> lists all 96 installed commands. Read the <a href="RELEASE-NOTES.md">release notes</a>. See <a href="system/CHANGELOG.md">changes since Preview 4</a> and <a href="system/LIMITATIONS.md">known limitations</a>.</p>
+<p class="note"><a href="#changes">From Preview 4</a> · <a href="#files">Files</a> · <a href="#install">Installation</a> · <a href="#tools">Command inventory</a> · <a href="#source">Source</a> · <a href="#games">Games</a></p>
+<h2 id="changes">What changes after Preview 4?</h2>
+<table>
+<thead><tr><th>Task</th><th>Preview 4 kit</th><th>Preview 5 installer</th></tr></thead>
+<tbody>
+<tr><td>Sign in</td><td>Enroll a client key on the host and connect over SSH.</td><td>Choose a name and password during installation. Work offline at the console or enroll an SSH key later.</td></tr>
+<tr><td>Get software</td><td>Transfer files from the workstation. The kit lacks an outbound HTTPS grant.</td><td>Choose offline, DHCP or static IPv4. Check network permissions before fetching. The release download example verifies both hosts and the file digest.</td></tr>
+<tr><td>Build and run</td><td>Edit and compile C over SSH.</td><td>Run the compiler in the local shell or an MWM terminal. Inspect the calendar package, verify its digest and select a version to keep across boots.</td></tr>
+<tr><td>Recover work</td><td>Keep the prepared disk with its matching kit.</td><td>Use <code>versions</code> to inspect retained copies in Documents. MWM can reconnect to an editor after the manager restarts. Save before shutdown.</td></tr>
+</tbody></table>
+<h2 id="files">Choose your files</h2>
+<p><strong>System</strong> includes the attended installer, software exercises, notices, SBOM and corresponding sources. <strong>Games</strong> is optional and uses the matching system materials. Keep the two directories side by side. The base installation does not include games.</p>
+{{ARCHIVES}}
+<p>Compare <a href="SHA256SUMS">SHA256SUMS</a> with a trusted copy before checking either archive. Keep the notices and sources with the files they describe.</p>
+<h2 id="install">Verify and install</h2>
+<p>Use a fresh directory on x86-64 Linux with KVM, QEMU and OVMF. The December 23 installation used QEMU 8.2.2 with KVM. Stop if a check fails. With the system archive alone, run</p>
+<pre><code>echo '{{SYSTEM_SHA}}  absd-preview-5-system.tar.gz' | sha256sum --strict -c -
+tar -xzf absd-preview-5-system.tar.gz
+(cd system &amp;&amp; sha256sum --strict -c SHA256SUMS)</code></pre>
+<p>Read <a href="system/START-HERE.md">Start here</a> and <a href="system/INSTALLATION.md">Installation</a> before booting <code>system/installer.iso</code>. The installer SHA-256 is <code>{{ISO_SHA}}</code>.</p>
+<p><strong>The installer erases the selected disk.</strong> Attach only the new disk and read-only installer media. The tested guest used 4 GiB of memory and a blank 4 GiB SATA disk. Preserve the old Preview 4 disk. No in-place migration or physical installation is qualified.</p>
+<h2>After first login</h2>
+<ul>
+<li><a href="system/QUICKSTART.md">First session</a> — try the shell, editor and <code>graphical mwm</code>.</li>
+<li><a href="system/DEVELOPER.md">Development</a> — compile and run a local C program.</li>
+<li><a href="system/OPERATOR.md">Operator handbook</a> — transfer software, check a package, configure networking and recover work.</li>
+</ul>
+<p>For the supplied examples, unpack the software archive as described in <a href="system/START-HERE.md">Start here</a>. Follow the <a href="system/OPERATOR.md#isolated-qemu-transfer">isolated transfer</a> steps. The <a href="system/OPERATOR.md#download-a-release-asset">HTTPS example</a> expects a single release asset. Verify the package digest before installation.</p>
+<p>Use <a href="system/OPERATOR.md#recover-a-file">file history</a> to inspect a draft before restoring it. For <a href="system/OPERATOR.md#enable-remote-access-only-if-needed">SSH access</a>, confirm the host fingerprint and test the enrolled key again after a restart.</p>
+<h2 id="tools">Find a command by task</h2>
+<p>These 96 names come from the installed <code>/bin</code> directory. Shell commands such as <code>graphical</code> are separate. Try <code>man software</code>, then <code>man cc</code> or <code>man pkg</code>. See the <a href="system/CAPABILITIES.md">observations by installer</a> for the scope of each test.</p>
+{{COMMANDS}}
+<h2 id="source">Source and notices</h2>
+<p>In the verified system directory, extract <code>sources/absd-preview-5-source.tar.gz</code> in a fresh workspace. Read <a href="system/SOURCE-NOTICES.md">Source notices</a> and retain the companion <code>sources/source-notices.tar.gz</code>.</p>
+<h2 id="games">One level three ways</h2>
+<p>With both archives and the checksum list present, verify the pair, then unpack the games next to the verified system directory.</p>
+<pre><code>sha256sum --strict -c SHA256SUMS
+tar -xzf absd-preview-5-games.tar.gz
+(cd games &amp;&amp; sha256sum --strict -c SHA256SUMS)
+(cd system &amp;&amp; sha256sum --strict -c ../games/SYSTEM.sha256)</code></pre>
+<p>The <a href="games/README.md">game kit</a> includes the native port and Freedoom Phase 1. Build the Linux game on a separate x86-64 Linux computer. For DOSBox, obtain the specified FreeDOS ZIP yourself. Follow the <a href="games/LAUNCH.md">transfer and launch instructions</a>. Choose <strong>ABSD with one processor</strong> to play all three paths. The Linux game needs that entry. See the <a href="/doom/">tested combinations and limits</a>.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>This product includes software developed at Cygnus Support, Inc.</p>
+<p>This product includes software developed by the University of California, Berkeley.</p>
+<p>This product includes software developed by the University of California, Berkeley and its contributors</p>
+<p>This software includes regular-expression code written by Henry Spencer
+(Copyright 1992, 1993, 1994 Henry Spencer), derived from software contributed
+to Berkeley by Henry Spencer. It is an altered version: OpenBSD libc/regex as
+adapted by the LLVM project.</p>
+<p>The root store data comes from the Common CA Database (CCADB) and is used under CDLA-Permissive-2.0 and the CCADB Data Usage Terms. Its use implies no endorsement by the CCADB or its contributors.</p>
