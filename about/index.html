@@ -30,8 +30,8 @@
 <main id="main" role="main">
 <h1>About</h1>
 
-<p>ABSD is an experimental operating system by James Beck. Its kernel and platform are written in Rust, with third-party programs and libraries under their own licences. Its published developer previews run as a single-operator system under QEMU, administered over SSH. They are not production-ready, and no physical hardware is supported; boots of development builds on physical machines are recorded as <a href="/hardware/#observations">observations</a>.</p>
-<p>ABSD Developer Preview 4 (state <strong>published</strong>): <a href="/releases/absd-preview-4/">Download / Try ABSD</a> on a Linux x86-64 host with QEMU, with no build tools. The <a href="https://github.com/unpingable/absd/tree/absd-preview-4">matching first-party source</a> records its reconstruction instructions and limits. <a href="/status/#source">Status</a> keeps the earlier source release separate.</p>
+<p>ABSD is an experimental operating system by James Beck. Its kernel and platform are written in Rust, with third-party programs and libraries under their own licences. Its published developer previews run as a single-operator system under QEMU, with local sign-in and optional SSH in Preview 5. They are not production-ready, and no physical hardware is supported; boots of development builds on physical machines are recorded as <a href="/hardware/#observations">observations</a>.</p>
+<p>ABSD Developer Preview 5 (state <strong>published</strong>): <a href="/releases/absd-preview-5/">Download / Try ABSD</a> on a Linux x86-64 host with QEMU, with no build tools. The <a href="https://github.com/unpingable/absd/tree/absd-preview-5">matching first-party source</a> records its reconstruction instructions and limits. <a href="/status/#source">Status</a> keeps the earlier source release separate.</p>
 <p>The source is public at <a href="https://github.com/unpingable/absd">github.com/unpingable/absd</a>. Published releases are assembled from the repositories where development happens. A release describes its own capabilities and evidence; work on the development line does not change what that release supports. <a href="/status/">Status</a> and <a href="/evidence/">evidence</a> keep those distinctions.</p>
 
 <h2 id="why">Why it exists</h2>
@@ -39,13 +39,13 @@
 <p>The ideas build on capability systems such as KeyKOS, EROS, seL4 and Zircon, and on crash-consistency research. The <a href="/research/program/">research program</a> describes the questions, method and prior work.</p>
 
 <h2 id="direction">Where it is going</h2>
-<p>ABSD aims to become a general-purpose operating system that can be used for ordinary computing, with authority, failure and durability explicit underneath. That is a direction, not a capability: the published developer previews run only as a single-operator system under QEMU, and no desktop, physical hardware or foreign-binary support is claimed.</p>
+<p>ABSD aims to become a general-purpose operating system that can be used for ordinary computing, with authority, failure and durability explicit underneath. That is a direction, not a capability: Preview 5 includes the keyboard-driven MWM desktop under QEMU. The demonstrated Linux and DOS paths cover specific programs. Physical hardware remains unqualified.</p>
 <p>Native ABSD semantics are the specification. Unix-style behaviour is a personality implemented in userspace above the native interface, not the substrate. Linux binary compatibility, if built, is intended as a separate personality and is in no release. <a href="/design/#personality">Design: personality layers</a>.</p>
 
 <h2 id="for">What it is for</h2>
 <ul>
 <li>Studying how a small system behaves when authority, failure, and durability are stated explicitly and checked.</li>
-<li>Running as a single-operator specialist VM under QEMU, administered over SSH.</li>
+<li>Running as a single-operator specialist VM under QEMU, with local sign-in and optional SSH in Preview 5.</li>
 <li>A testbed for real programs whose storage and failure behaviour can be compared with their Linux builds.</li>
 </ul>
 
@@ -53,7 +53,7 @@
 <ul>
 <li>Running on physical hardware: physical hardware qualification is not yet established.</li>
 <li>Production use, multi-user systems, or anything that must stay up.</li>
-<li>Running existing Unix or Linux software without porting; see <a href="/compatibility/">compatibility</a>.</li>
+<li>General-purpose Unix or Linux binary compatibility, beyond the tested programs — see <a href="/compatibility/">compatibility</a>.</li>
 <li>Replacing a BSD or Linux system.</li>
 </ul>
 
@@ -61,7 +61,7 @@
 <p>One developer, James Beck, directs the work: deciding what is built, setting the acceptance rules, and accepting or rejecting results. AI coding agents wrote most of the code, tests, and documentation, including most of the text of this site.</p>
 <p>Review is also done by AI: releases and merges are accepted after a review by AI model sessions separate from the ones that did the work. That catches some errors and is not independent human review. No outside person has audited ABSD's design, code, or tests, and no human security review has been done. Read "qualified", "validated", and "accepted" on this site as "the recorded checks passed and were re-examined by a separate AI session", and nothing stronger.</p>
 <p>This is why the site leans on what can be checked without trusting the author: named environments, recorded runs, counts taken from the check scripts' own output, checks that are shown able to fail, and failures kept on record. The method is described under <a href="/research/program/#method">bounded acceptance</a>.</p>
-<p>ABSD Developer Preview 4's <a href="https://github.com/unpingable/absd/tree/absd-preview-4">first-party source and reconstruction instructions</a> are recorded with its binary release. The source manifest describes the curated edits and reconstruction limits. Two limits remain even with the source in hand. The review records and the receipts of earlier runs are not in the public tree. And the checks that run programs from the author's other projects on ABSD (the extended integration profile) cannot be re-run from a public clone, because those projects' sources are not in it; the public tree includes the kernel suite and core-profile check scripts. The <a href="https://github.com/unpingable/absd/releases/tag/absd-preview-4">source release record</a> states what was run on the release and what was not, including that no reconstruction from the published source alone was run. See <a href="/status/#source">status</a>.</p>
+<p>ABSD Developer Preview 5's <a href="https://github.com/unpingable/absd/tree/absd-preview-5">first-party source and reconstruction instructions</a> are recorded with its binary release. The source manifest describes the curated edits and reconstruction limits. Two limits remain even with the source in hand. The review records and the receipts of earlier runs are not in the public tree. And the checks that run programs from the author's other projects on ABSD (the extended integration profile) cannot be re-run from a public clone, because those projects' sources are not in it; the <a href="https://github.com/unpingable/absd/releases/tag/absd-preview-5">release record</a> covers the installed preview. Independent builds matched the core commands and manuals. Three services and the kernel differed. See <a href="/status/#source">status</a>.</p>
 
 <h2 id="bsd">Relation to BSD</h2>
 <p>The operating system's commands, manual, and conventions follow BSD practice where the semantics match. ABSD is not a BSD distribution. Its kernel's Intel I219 Ethernet driver includes register sequences adapted from Intel's BSD-3-Clause-licensed shared code in FreeBSD. The Developer Preview 1 release notices include Intel's BSD-3-Clause notice. ABSD also uses other third-party libraries and programs under their own licences.</p>

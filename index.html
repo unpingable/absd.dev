@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABSD</title>
-<meta name="description" content="An experimental operating system in Rust: isolated processes, explicit authority, and claims stated at the strength of their evidence. Source is public.">
+<title>ABSD Developer Preview 5</title>
+<meta name="description" content="ABSD Developer Preview 5. Install a Rust operating system, open the MWM desktop, compile C and play DOOM three ways. Native. Linux. DOS.">
 <link rel="canonical" href="https://absd.dev/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABSD">
-<meta property="og:title" content="ABSD">
-<meta property="og:description" content="An experimental operating system in Rust: isolated processes, explicit authority, and claims stated at the strength of their evidence. Source is public.">
+<meta property="og:title" content="ABSD Developer Preview 5">
+<meta property="og:description" content="ABSD Developer Preview 5. Install a Rust operating system, open the MWM desktop, compile C and play DOOM three ways. Native. Linux. DOS.">
 <meta property="og:url" content="https://absd.dev/">
-<meta property="og:image" content="https://absd.dev/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ABSD, an experimental capability-based operating system: the trilobite emblem and an SSH session on Developer Preview 4 compiling and running a C program.">
+<meta property="og:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<meta property="og:image:width" content="1476">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:title" content="ABSD Developer Preview 5">
+<meta name="twitter:description" content="ABSD Developer Preview 5. Install a Rust operating system, open the MWM desktop, compile C and play DOOM three ways. Native. Linux. DOS.">
+<meta name="twitter:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://absd.dev/og-card.png">
+<meta name="twitter:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -30,14 +33,23 @@
 <main id="main" role="main">
 <h1 class="lead"><strong>ABSD</strong> — An experimental operating system.</h1>
 
-<p>ABSD is a small operating system written in Rust. It boots under QEMU, runs isolated processes, keeps files across reboots, and is administered over stock OpenSSH. Its userspace includes a shell, commands, manual pages, and some unmodified Rust programs.</p>
+<p>ABSD is written in Rust. It runs programs in separate address spaces and gives each one explicit rights to the resources it can use. The operator works in a shell with persistent files, manual pages and familiar text tools.</p>
 <p>ABSD aims to become a general-purpose operating system built on its own native authority and failure semantics. The published developer previews run only as a single-operator system under QEMU. <a href="/about/#direction">Where ABSD is going</a>.</p>
 
+<h2 id="development">From a blank disk to a working desktop</h2>
+<p><strong><a href="/releases/absd-preview-5/">Download Developer Preview 5</a></strong> for x86-64 QEMU. Install to a blank virtual disk, open MWM, compile a C program and add a calendar from a package. Both programs ran again after shutdown.</p>
+<p><a href="/preview-5/">See the desktop recovery and follow the session</a> · <a href="/preview-5/#tools">Browse 96 installed commands by task</a></p>
+<p><a href="/preview-5/#games">Three ways to play DOOM</a> · See how a native port, a Linux executable and DOSBox ran the same level on one installation. Choose the one-processor boot entry for Linux.</p>
+<figure class="emblem">
+<a href="/preview-5/#desktop"><img src="/preview-5/editor.png" width="1024" height="768" alt="A terminal and an editor running side by side in MWM. The editor still shows the unsaved line."></a>
+<figcaption>Preview 5 development build. After a restart, the window manager reconnected to the running editor.</figcaption>
+</figure>
+<p>Moving from Preview 4? Keep your existing disk. See <a href="/releases/absd-preview-5/#changes">what changed and how to start fresh</a>.</p>
 <section class="facts" aria-labelledby="start">
 <h2 id="start">Try ABSD</h2>
-<p>ABSD Developer Preview 4 (state <strong>published</strong>): <a href="/releases/absd-preview-4/">Download / Try ABSD</a> on a Linux x86-64 host with QEMU, with no build tools. The <a href="https://github.com/unpingable/absd/tree/absd-preview-4">matching first-party source</a> records its reconstruction instructions and limits. <a href="/status/#source">Status</a> keeps the earlier source release separate.</p>
+<p>ABSD Developer Preview 5 (state <strong>published</strong>): <a href="/releases/absd-preview-5/">Download / Try ABSD</a> on a Linux x86-64 host with QEMU, with no build tools. The <a href="https://github.com/unpingable/absd/tree/absd-preview-5">matching first-party source</a> records its reconstruction instructions and limits. <a href="/status/#source">Status</a> keeps the earlier source release separate.</p>
 <p>ABSD is experimental, single-operator software, not ready for production. SSH sessions share the operator's files; they are not separate user accounts. No physical hardware is supported; boots of development builds on physical machines are recorded as <a href="/hardware/#observations">observations</a>. <a href="/design/#sessions">How sessions are isolated</a>.</p>
-<p>The native interface has no <code>fork</code> and no user IDs. Unix and Linux binaries do not run; existing Unix or Linux software needs porting. The published developer previews have no staged upgrade or rollback; a newer preview requires a new machine. Read the selected release's instructions and limits before running it.</p>
+<p>The native interface has no <code>fork</code> and no user IDs. Preview 5 runs selected Linux programs under a supervisor and DOS programs inside DOSBox. General Unix and Linux compatibility is outside this preview. Keep your old disk and install on a blank one. Read the selected release's instructions and limits before running it.</p>
 </section>
 
 <p>One developer directs the work. AI coding agents wrote most of the code, tests, documentation and reviews; no independent human audit has been done. <a href="/about/#how">How ABSD is developed</a>.</p>
@@ -45,7 +57,7 @@
 <details>
 <summary>Release records</summary>
 <aside class="note" aria-label="Current binary preview">
-<p><strong>Current release:</strong> ABSD Developer Preview 4, state <strong>published</strong>. Standing: <strong>published</strong>. Not yet reached: outsider-passed. Stages, in order: built, offline-boot-tested, qualified, release-authorized, published, outsider-passed. For QEMU on a Linux x86-64 host, with no build tools: <a href="/releases/absd-preview-4/">Download / Try ABSD</a> · <a href="/releases/absd-preview-4/">release page</a> · <a href="https://github.com/unpingable/absd/releases/tag/absd-preview-4">ABSD Developer Preview 4 release</a>.</p>
+<p><strong>Current release:</strong> ABSD Developer Preview 5, state <strong>published</strong>. Standing: <strong>published</strong>. Not yet reached: outsider-passed. Stages, in order: built, offline-boot-tested, qualified, release-authorized, published, outsider-passed. For QEMU on a Linux x86-64 host, with no build tools: <a href="/releases/absd-preview-5/">Download / Try ABSD</a> · <a href="/releases/absd-preview-5/">release page</a> · <a href="https://github.com/unpingable/absd/releases/tag/absd-preview-5">ABSD Developer Preview 5 release</a>.</p>
 <p>The source release below is a separate, earlier publication.</p>
 </aside>
 

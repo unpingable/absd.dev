@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compatibility — ABSD</title>
-<meta name="description" content="How ABSD&#x27;s native interfaces, Rust std userspace, and Unix-style personality relate, and how far unmodified Rust programs get today: 10 of 19 build, 9 run, 19 of 25 cases agree with Linux.">
+<meta name="description" content="How ABSD&#x27;s native interfaces, Rust std userspace, and Unix-style personality relate, and what the earlier Rust porting trial measured: 10 of 19 build, 9 run, 19 of 25 cases agree with Linux.">
 <link rel="canonical" href="https://absd.dev/compatibility/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABSD">
 <meta property="og:title" content="Compatibility — ABSD">
-<meta property="og:description" content="How ABSD&#x27;s native interfaces, Rust std userspace, and Unix-style personality relate, and how far unmodified Rust programs get today: 10 of 19 build, 9 run, 19 of 25 cases agree with Linux.">
+<meta property="og:description" content="How ABSD&#x27;s native interfaces, Rust std userspace, and Unix-style personality relate, and what the earlier Rust porting trial measured: 10 of 19 build, 9 run, 19 of 25 cases agree with Linux.">
 <meta property="og:url" content="https://absd.dev/compatibility/">
 <meta property="og:image" content="https://absd.dev/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -29,8 +29,10 @@
 </header>
 <main id="main" role="main">
 <h1>Compatibility</h1>
+<p>Preview 5 includes a native C compiler and a package manager. Try <a href="/preview-5/#software">installing an application</a> or explore the <a href="/doom/">native, Linux and DOS game paths</a>. The milestone results below describe earlier interfaces.</p>
 
-<p>ABSD is not a Unix and does not run Linux binaries. Ordinary programs reach it through layers, each built on the one below and none redefining it.</p>
+
+<p>The milestone tested here used the native ABSD interface and could not run Linux binaries. Ordinary programs reach it through layers, each built on the one below and none redefining it.</p>
 
 <h2 id="layers">Layers</h2>
 <dl class="terms">
@@ -43,7 +45,7 @@
 <dt>Integer file descriptors <span class="label l-planned">PLANNED</span></dt>
 <dd>Deferred until a program needs them. It would be a userspace table over handles; descriptor numbers would not weaken handle staleness.</dd>
 <dt>Linux binary personality <span class="label l-planned">PLANNED</span></dt>
-<dd>Deferred, with no commitment. If built, it would sit above the native interfaces and translate Linux behaviour into native mechanisms, adding Linux behaviour only when a real binary needs it. It would not become the native specification.</dd>
+<dd>This milestone predates the experimental Linux personality. That work uses native ABSD mechanisms to run selected programs. It remains outside the published previews.</dd>
 <dt>C programs <span class="label l-unsupported">UNSUPPORTED</span></dt>
 <dd>At this page's milestone, the target has no general C runtime, <code>crt0</code>, or libc. C used there is compiled freestanding: the SQLite amalgamation and, in the AG integration build, the <code>ring</code> crate's C and assembly. The experimental C toolchain and other later development builds belong to their own revisions and do not change the results below. Developer Preview 4 ships a C compiler, <code>cc</code>, in the guest: it compiles and links C programs against Picolibc and ABSD's own C library.</dd>
 </dl>

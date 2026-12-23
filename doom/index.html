@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOOM Compatibility Matrix — ABSD</title>
+<meta name="description" content="How ABSD runs a native game, a Linux executable and a DOS game in DOSBox. See the tested level, boot choices, controls and limits for Developer Preview 5.">
+<link rel="canonical" href="https://absd.dev/doom/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABSD">
+<meta property="og:title" content="DOOM Compatibility Matrix — ABSD">
+<meta property="og:description" content="How ABSD runs a native game, a Linux executable and a DOS game in DOSBox. See the tested level, boot choices, controls and limits for Developer Preview 5.">
+<meta property="og:url" content="https://absd.dev/doom/">
+<meta property="og:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<meta property="og:image:width" content="1476">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:title" content="DOOM Compatibility Matrix — ABSD">
+<meta name="twitter:description" content="How ABSD runs a native game, a Linux executable and a DOS game in DOSBox. See the tested level, boot choices, controls and limits for Developer Preview 5.">
+<meta name="twitter:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" role="banner">
+<a class="wordmark" href="/">ABSD</a>
+<nav aria-label="Site"><ul><li><a href="/try/">Try</a></li><li><a href="/status/">Status</a></li><li><a href="/design/">Design</a></li><li><a href="/manual/">Manual</a></li><li><a href="/hardware/">Hardware</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/research/">Research</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/unpingable/absd">Source</a></li></ul></nav>
+</header>
+<main id="main" role="main">
+<h1>DOOM Compatibility Matrix</h1>
+<p><a href="/releases/absd-preview-5/#files">Download the Preview 5 system and games</a>. Follow the <a href="/releases/absd-preview-5/games/LAUNCH.md">game instructions</a> for the additional Linux and DOS inputs. <a href="/preview-5/">Explore the operating system</a>.</p>
+<p>The same first level of Freedoom Phase 1 (0.13.0) exercises three different parts of ABSD. A game built for ABSD uses its native interfaces. A Linux executable needs a supervisor that handles its system calls. A DOS executable runs inside an emulator. In each case the shell must recover the display and keyboard when the game ends.</p>
+<h2>Results by build</h2>
+<table><thead><tr><th>Installer</th><th>Native port r9</th><th>Linux x86-64, static glibc</th><th>DOS (emulated), SMMU in DOSBox r11</th></tr></thead>
+<tbody>
+<tr><td>Preview 5 installer, one processor</td><td>Play, quit and relaunch passed</td><td>Play, quit and relaunch passed</td><td>Play, quit, forced stop and relaunch passed</td></tr>
+<tr><td>Same disk, automatic two-processor boot</td><td>Untested in this session</td><td>Refused with a usable console</td><td>Untested in this session</td></tr>
+<tr><td>Development B</td><td>Play and exit passed</td><td>Failed at launch</td><td>Play, exit and forced stop passed</td></tr>
+<tr><td>Diagnostic image, one processor</td><td>Play and exit passed</td><td>Play and exit passed</td><td>Play, exit and forced stop passed</td></tr>
+<tr><td>Development C, automatic two-processor boot</td><td>Untested in this session</td><td>Refused as expected</td><td>Untested in this session</td></tr>
+</tbody></table>
+<p>These results describe the named builds only. Sound, mouse control, display scaling and physical hardware remain untested here. There is no general Linux or DOS compatibility claim.</p>
+<h2 id="launch">Run the level</h2>
+<p>For the three paths together, choose <strong>ABSD with one processor</strong> at startup. The Linux program needs a low address range and system call entry on the boot processor. An automatic boot that activates multiple processors refuses this program.</p>
+<p>Start in <code>/home/operator</code>. The commands assume separately supplied executables named <code>doom</code>, <code>linux</code>, <code>foreign</code> and <code>dosbox</code>. Put the Freedoom Phase 1 IWAD in a dedicated directory as <code>doom-dos/DOOM.WAD</code>. For DOS, supply <code>SMMU.EXE</code> and <code>SMMU.WAD</code> from the <a href="https://ibiblio.org/pub/micro/pc-stuff/freedos/files/repositories/latest/html/en/games/freedoom/20250409.9/index.html">FreeDOS Freedoom package</a> in that directory. Keep unrelated files out of it.</p>
+<h3>Native</h3>
+<pre><code>graphical ./doom -iwad /home/operator/doom-dos/DOOM.WAD -warp 1 1</code></pre>
+<h3>Linux</h3>
+<pre><code>graphical ./linux --read /home/operator/doom-dos/DOOM.WAD /home/operator/foreign -iwad /home/operator/doom-dos/DOOM.WAD -nosound -nomusic -warp 1 1</code></pre>
+<h3>DOS in DOSBox</h3>
+<pre><code>graphical access run --only /home/operator/doom-dos -- /home/operator/dosbox</code></pre>
+<p>The Linux command grants the game read access to the IWAD. DOSBox receives the dedicated writable directory. Hold Right Ctrl to fire, then release it. Hold Up to move, tap Space to use and hold Right to turn. Press F10, then Y to quit. At the prompt, check <code>echo $?</code> before running <code>why graphical</code>. Launch the game again.</p>
+<h2 id="evidence">What the tests showed</h2>
+<p>The <a href="/preview-5/#games">December 23 session</a> used one installation for all three paths. On each path the ammunition counter fell from 50 to 45 before movement. The view changed as the player moved and turned. Each game returned status 0 on normal exit and started again on the same boot. A separate serial Ctrl+C ended DOSBox with status 130. The journal identified a forced kill after display and input revocation. The operator could type again and play another round. USB Ctrl+C did not have the same effect in the earlier build B rehearsal.</p>
+<details><summary>Installer SHA-256 identifiers</summary><pre><code>Dec 23 test 16db26a7a1709e633a924f373d82c87cd074a1a606d36edddf5aacfba277a907
+B           c62fc88977065ae11adf0d559c867f1930e2ec14982dbc82b7b31b4e3313b08c
+Diagnostic  74b9a716b5005eb43a2c1472706ba73ef0be60fb99f499314370c753a7f1e74f
+C           1a6a33226cd75892c0034d90027ca87ceea98c8fcdb897312112538835e739b8</code></pre></details>
+<p><a href="/status/">Published release history</a> · <a href="/try/">Current downloads</a></p>
+</main>
+<footer class="site" role="contentinfo">
+<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="https://github.com/unpingable/absd">source</a> is public under Apache-2.0 (source release <code>absd-preview-20261010</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
+<p>Facts on this site are stated as of <a href="/evidence/">milestone/general-usability-qemu-20260927</a> (kernel 1983172, platform ff025b1) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>
+</footer>
+</body>
+</html>

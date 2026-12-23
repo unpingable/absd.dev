@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside Developer Preview 5 — ABSD</title>
+<meta name="description" content="Explore ABSD Developer Preview 5. Browse 96 commands, compile C, recover an editor session and play DOOM three ways.">
+<link rel="canonical" href="https://absd.dev/preview-5/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABSD">
+<meta property="og:title" content="Inside Developer Preview 5 — ABSD">
+<meta property="og:description" content="Explore ABSD Developer Preview 5. Browse 96 commands, compile C, recover an editor session and play DOOM three ways.">
+<meta property="og:url" content="https://absd.dev/preview-5/">
+<meta property="og:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<meta property="og:image:width" content="1476">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:title" content="Inside Developer Preview 5 — ABSD">
+<meta name="twitter:description" content="Explore ABSD Developer Preview 5. Browse 96 commands, compile C, recover an editor session and play DOOM three ways.">
+<meta name="twitter:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" role="banner">
+<a class="wordmark" href="/">ABSD</a>
+<nav aria-label="Site"><ul><li><a href="/try/">Try</a></li><li><a href="/status/">Status</a></li><li><a href="/design/">Design</a></li><li><a href="/manual/">Manual</a></li><li><a href="/hardware/">Hardware</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/research/">Research</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/unpingable/absd">Source</a></li></ul></nav>
+</header>
+<main id="main" role="main">
+<h1>Inside Developer Preview 5</h1>
+<p><a href="/releases/absd-preview-5/">Download Preview 5</a> · <a href="/releases/absd-preview-5/system/INSTALLATION.md">Install</a> · <a href="/releases/absd-preview-5/system/CHANGELOG.md">Read the changelog</a></p>
+
+<p>Preview 4 brought a C compiler into the guest. Preview 5 puts that compiler on a desktop you install yourself. Start with a blank disk, write a program in MWM and run it again after shutdown. Add software from a separate package and choose which version to keep.</p>
+<p class="note"><a href="#capabilities">Capability inventory</a> · <a href="#tools">96 installed commands</a> · <a href="#console">First login</a> · <a href="#software">Software</a> · <a href="#desktop">Desktop recovery</a> · <a href="#games">Games</a> · <a href="#limits">Limits</a></p>
+
+<h2 id="capabilities">Capability inventory</h2>
+<p>Coming from Preview 4? Its prepared QEMU disk, host enrollment and SSH login give way to a fresh install, an operator password and a local console. Keep the old disk separate and transfer personal files after making a backup. No in-place migration has been qualified.</p>
+<p>The <a href="/doom/#evidence">December 23 installer</a> ran in QEMU 8.2.2 with KVM, UEFI and a blank SATA disk. The operator saved a note in MWM, compiled C and installed a calendar package. After shutdown and restart the note was still there, the program ran and the selected calendar printed December 2026. The tour also draws on the earlier build B rehearsal.</p>
+<dl class="terms">
+<dt>Installation and identity · built in</dt>
+<dd>The installer wrote and read back the selected disk. After removing the installation media the operator signed in locally, shut down and signed in again. The machine kept its name. Installation erases the selected disk. There is no demonstrated migration from an earlier preview.</dd>
+<dt>Shell and documentation · built in</dt>
+<dd>The console offers command history and line editing. <code>help</code> led to <code>man software</code>. The installed tools include <code>ed</code>, <code>awk</code>, <code>rg</code>, <code>diff</code>, <code>patch</code>, <code>tar</code> and <code>sha256sum</code>.</dd>
+<dt>Development · built in</dt>
+<dd>The guest compiled and ran both a local C program and source transferred from another machine. The disk also contains <code>make</code>. This test covered small programs, leaving larger builds and general Unix compatibility open.</dd>
+<dt>Networking · depends on policy</dt>
+<dd><code>net-status</code> reported a live interface. The test used HTTP on an isolated network. For a GitHub release asset the two-stage HTTPS client checked certificates on both hosts and verified 7,678 bytes against the expected SHA-256. The direct command refused the long redirect response. The two-stage test rejected an unexpected host and an incorrect digest. The client also refused a blocked destination, a missing network grant, plain HTTP and an expired certificate.</dd>
+<dt>Remote work · optional</dt>
+<dd>After key enrollment and a restart, SSH accepted the enrolled key. SFTP preserved a C source file through an upload and download. Check <code>pwd</code> before working. The SSH command started in <code>/</code> and relative SFTP transfers used <code>/home/operator</code>.</dd>
+<dt>File recovery · built in</dt>
+<dd>On a copy of the installation, the operator saved two drafts in Documents. Declining the restore kept the second draft. Confirming the restore brought back the first. Use <code>versions</code> to inspect the older copy before replacing a file. Keep a backup outside the guest.</dd>
+<dt>Package tools · built in, applications separate</dt>
+<dd><code>pkg</code> inspected an archive and rejected a bad checksum. A separate calendar package worked after installation and reboot. The calendar archive comes with the separate software exercises. There is no public package catalog.</dd>
+<dt>Graphics · built in</dt>
+<dd>The local console launched MWM, a keyboard-driven window manager with a terminal, task controls and an editor. The operator saved a note and read it in the terminal. The earlier build B test also recovered unsaved text after a manager failure.</dd>
+<dt>System inspection · built in</dt>
+<dd>The installed command list includes <code>hinv</code> and <code>sysinfo</code> for the machine, <code>ps</code> and <code>top</code> for processes, and <code>dmesg</code>, <code>health</code> and <code>logs</code> for diagnostics. Inclusion alone says nothing about coverage on physical devices.</dd>
+</dl>
+
+<h2 id="tools">What comes with the installation?</h2>
+<p>The December 23 test installation and build B each had 96 entries in <code>/bin</code>. This list counts the files on disk, including alternative commands for the same task. Shell commands such as <code>help</code> and <code>graphical</code> are separate. Open a group to find a command, then look it up with <code>man</code>. Some actions need permission or a configured network.</p>
+<details><summary>Write, build and install (8)</summary><p><code>cc</code> · <code>make</code> · <code>ed</code> · <code>diff</code> · <code>patch</code> · <code>pkg</code> · <code>versions</code> · <code>release</code></p></details>
+<details><summary>Use the console and desktop (14)</summary><p><code>absd-sh</code> · <code>sh</code> · <code>echo</code> · <code>env</code> · <code>printenv</code> · <code>expr</code> · <code>man</code> · <code>more</code> · <code>printf</code> · <code>pwd</code> · <code>sleep</code> · <code>terminal-size</code> · <code>test</code> · <code>mwm</code></p></details>
+<details><summary>Search and transform text (24)</summary><p><code>awk</code> · <code>cat</code> · <code>comm</code> · <code>cut</code> · <code>expand</code> · <code>fold</code> · <code>grep</code> · <code>head</code> · <code>join</code> · <code>nl</code> · <code>paste</code> · <code>rg</code> · <code>sed</code> · <code>seq</code> · <code>sort</code> · <code>split</code> · <code>sponge</code> · <code>tail</code> · <code>tee</code> · <code>tr</code> · <code>unexpand</code> · <code>uniq</code> · <code>wc</code> · <code>xargs</code></p></details>
+<details><summary>Work with files and disks (17)</summary><p><code>basename</code> · <code>cmp</code> · <code>cp</code> · <code>df</code> · <code>dirname</code> · <code>du</code> · <code>file</code> · <code>find</code> · <code>ls</code> · <code>mkdir</code> · <code>mv</code> · <code>realpath</code> · <code>rm</code> · <code>rmdir</code> · <code>stat</code> · <code>sync</code> · <code>tar</code></p></details>
+<details><summary>Check data and inspect binaries (6)</summary><p><code>base64</code> · <code>cksum</code> · <code>hexdump</code> · <code>od</code> · <code>sha256sum</code> · <code>strings</code></p></details>
+<details><summary>Inspect the machine and running programs (13)</summary><p><code>absd-top</code> · <code>date</code> · <code>dmesg</code> · <code>fuser</code> · <code>health</code> · <code>hinv</code> · <code>logs</code> · <code>ps</code> · <code>sysinfo</code> · <code>top</code> · <code>uname</code> · <code>uptime</code> · <code>who</code></p></details>
+<details><summary>Inspect access and explain outcomes (5)</summary><p><code>access</code> · <code>alibi</code> · <code>effects</code> · <code>owe</code> · <code>why</code></p></details>
+<details><summary>Inspect connections and transfer files (9)</summary><p><code>absd-sftp</code> · <code>fetch</code> · <code>host</code> · <code>https-fetch</code> · <code>ifconfig</code> · <code>interfaces</code> · <code>net-status</code> · <code>netstat</code> · <code>ping</code></p></details>
+
+<p>Try <code>hinv</code> to see the hardware ABSD found, <code>net-status -v</code> to check the interface and <code>pkg list</code> to see which extra applications you have installed. After a desktop session, <code>why graphical</code> explains how the last application ended.</p>
+
+<h2 id="console">First login</h2>
+<p>On the installed system, start with <code>help</code>. Use <code>man afterboot</code> for setup and <code>man software</code> to find out which tools are present. The web <a href="/manual/">manual</a> describes an earlier milestone. These examples document the rehearsal and may change before release.</p>
+<pre><code>cd /home/operator
+which cc
+man cc
+ls /bin</code></pre>
+<p>The compiler was at <code>/bin/cc</code>. To try a small program, use a fresh working directory so that redirection cannot overwrite an existing file.</p>
+<pre><code>echo '#include &lt;stdio.h&gt;' &gt; hello.c
+echo 'int main(void) { puts("Hello from ABSD"); return 0; }' &gt;&gt; hello.c
+cc hello.c -o hello
+./hello</code></pre>
+
+<h2 id="software">Two ways to add software</h2>
+<h3>Build from source</h3>
+<p>The operator fetched <code>longest.c</code> from the isolated server, checked its digest and compiled it locally. After a cold boot the program still measured the longest line of input in bytes.</p>
+<pre><code>cc longest.c -o longest
+echo abcdefghijklmnopq | ./longest
+17</code></pre>
+<h3>Select a packaged application</h3>
+<p>The calendar was absent at first. <code>pkg inspect</code> showed the target, required interfaces, declared source and application identity. The archive was unsigned. Verify its SHA-256 against an independently trusted value before installation. A matching checksum alone cannot identify the publisher.</p>
+<p>With an incorrect archive digest, <code>pkg install</code> stopped and <code>pkg list</code> stayed empty. With the correct digest the installer returned a package ID. The operator used that ID with <code>pkg select</code> to choose which version to run. The selection survived shutdown.</p>
+<pre><code>pkg list
+pkg run cal -- 12 2026</code></pre>
+<p>The calendar printed December 2026. <code>pkg deselect cal</code> clears the choice. Distribution of a compatible software kit remains open.</p>
+
+<h2 id="desktop">An editor survives a restart</h2>
+<p>From the local shell, <code>graphical mwm</code> opened a terminal alongside the operator controls. F2 opened <code>ed</code>, F3 focused the terminal and F5 showed tasks. Normal exits returned to a shell where the compiled program still ran.</p>
+<figure class="emblem">
+<a href="/preview-5/editor.png"><img src="/preview-5/editor.png" width="1024" height="768" alt="MWM reports Manager replaced. The ed window prints line 1, preserved-line."></a>
+<figcaption>Preview 5 development build B, private rehearsal. The editor displays the unsaved line after the manager restarted. Open the image at full size to read the controls.</figcaption>
+</figure>
+<p>The operator had started to discard the buffer before forcing a manager restart. The replacement cleared the pending confirmation. The next quit request brought the editor back into focus, and printing the line showed the text was still there. A fresh, explicit discard let the operator leave. This tested a manager restart while the editor was alive. Save work to disk before shutting down.</p>
+
+<h2 id="limits">What remains open</h2>
+<p>The December 23 test covered a fresh virtual installation. Physical installation, upgrades and safe-mode repair remain untested. At shutdown the system disabled network bus mastering but could not confirm completion of pending network DMA. Wait for power-off and preserve any warning.</p>
+<h2 id="games">One level, different ways to play</h2>
+<p><a href="/doom/">DOOM Compatibility Matrix</a> · Compare the three execution paths and see which boot option the Linux version needs.</p>
+<p>Choose <strong>ABSD with one processor</strong> at startup to try the same Freedoom level three ways. On each path the operator held Right Ctrl to fire and watched the count drop from 50 to 45. The operator moved through E1M1, turned, quit with F10 and Y, returned to the console and launched each game again. All three normal exits returned status 0.</p>
+<p>A serial interrupt ended another DOS session with status 130. The journal recorded withdrawal of display and input access and the shell killing DOSBox. The next launch worked. USB Ctrl+C had no such effect on build B.</p>
+<p>Linux failed on build B. The December 23 installer provides the low addresses the Linux program needs on the one-processor entry. The same installed disk refused the Linux program when automatic startup activated two processors. The shell stayed usable.</p>
+<table>
+<thead><tr><th>Path</th><th>What ran</th><th>What ABSD managed</th></tr></thead>
+<tbody>
+<tr><td>Native</td><td>A Doom port built for ABSD</td><td>The game used the local display and keyboard directly through the graphical launcher.</td></tr>
+<tr><td>Linux</td><td>An x86-64 Linux executable</td><td>A supervisor handled the Linux system calls. This executable needs a low address range and a one-processor session.</td></tr>
+<tr><td>DOS</td><td>SMMU inside the native DOSBox port</td><td>The launcher gave DOSBox access to the game directory. After forced termination, the shell regained the console.</td></tr>
+</tbody></table>
+<p>These tests used separately supplied programs and Freedoom data. Sound, mouse input and scaling remain unverified. No game package is available here.</p>
+<p>For published results, see the <a href="/status/">release history</a> and <a href="/evidence/">qualification records</a>.</p>
+</main>
+<footer class="site" role="contentinfo">
+<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="https://github.com/unpingable/absd">source</a> is public under Apache-2.0 (source release <code>absd-preview-20261010</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
+<p>Facts on this site are stated as of <a href="/evidence/">milestone/general-usability-qemu-20260927</a> (kernel 1983172, platform ff025b1) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>
+</footer>
+</body>
+</html>

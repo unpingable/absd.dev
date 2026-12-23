@@ -1,0 +1,115 @@
+.\" ABSD manual page source (mdoc(7)); rendered by scripts/render-man.sh.
+.Dd December 2, 2026
+.Dt SYSINFO 1
+.Os ABSD
+.Sh NAME
+.Nm sysinfo
+.Nd what this machine is serving, and what it has left
+.Sh SYNOPSIS
+.Nm
+.Op Fl -memory | Fl -frame-peak
+.Nm
+.Fl -help
+.Sh DESCRIPTION
+.Nm
+without arguments prints six lines, each a live answer from the kernel or the file server
+at the moment it was asked. The lines are separate queries, not an atomic
+snapshot. No line uses log history:
+.Bd -literal -offset indent
+release: dev (kernel_abi 2, fsd_protocol 3, fs_format 2, app_abi 1)
+boot: 7c0e2b6a9d4f41e3a2b5c8d9e0f1a2b3, up 0 days 00:12:34 (754434 ticks)
+memory: 118540 KiB free, 12532 KiB allocated (29635 + 3133 frames of 4096 bytes)
+kernel: 6 process slots, 41 handles, 14 pipes, 2 cells
+limits: 64 processes, 128 handles/process, 64 spawn transfers, 256 pipes, 32 cells
+filesystem: absd:0123456789abcdef, 16216 KiB, 9960 KiB used (62%), 6256 KiB free, commit 212
+.Ed
+With
+.Fl -memory ,
+prints just the current allocator memory line shown above.
+This mode makes the frame-statistics query without querying the release,
+filesystem, census, or Diagnostics capacity.
+.Pp
+With
+.Fl -frame-peak ,
+prints only a separate versioned observation:
+.Bd -literal -offset indent
+FRAME PEAK v=1 peak_frames=1234 frame_bytes=4096 boot=<boot-id> ticks=900 scope=allocator_since_reset
+.Ed
+The observation requires read-only Diagnostics authority. Read fields by name
+and ignore unfamiliar fields. The peak is the existing frame allocator's
+high-water since its last reset; boot self-tests may reset it. Boot-reserved
+frames are excluded, so this is neither total RAM nor a complete kernel-memory
+census. The mode does not reset counters or change the default output.
+Refusal or an unavailable boot identity produces no observation, reports the
+error and exits nonzero. It adds no filesystem operation; normal startup
+protocol admission still applies.
+.Pp
+.Bl -tag -width "filesystem"
+.It release
+the release the file server serves, with the protocol and format it
+answers; the two ABI generations are the ones this command was built
+for, which the runtime found the kernel to match
+.Pq Xr release 1 .
+.It boot
+the kernel's boot identity and the boot tick counter, as
+.Xr uptime 1
+prints them.
+.It memory
+the kernel's frame allocator: frames free and frames allocated, each
+4096 bytes, among the frames the kernel allocator tracks.
+The boot determines which usable physical memory is tracked and may
+install a table larger than the built-in one.
+The counts include frame allocations for the kernel and for processes.
+They do not measure installed RAM, a Unix page cache, swap usage,
+or per-process resident memory.
+When the kernel's exhaustion test has set an allocation limit, it is
+printed too.
+.It kernel
+the kernel's object census: process slots in use (a slot stays in use
+from creation until the process is reaped, so an exited process not yet
+waited for counts), handles, pipes, and cells, across the whole system.
+The counts include
+.Nm
+itself.
+.It limits
+the kernel's process, per-process handle, spawn-transfer, pipe and cell
+capacities, queried through Diagnostics READ. If that query is refused,
+the line says unknown and the command exits with status 1.
+The kernel line reports current occupancy.
+.It filesystem
+the filesystem reached through this process's file server channel, as
+.Xr df 1
+reports it: identity, data blocks in all, in use, and free, and the
+commit sequence durable on the disk.
+.El
+.Pp
+The memory and kernel lines are allocator and system-wide object counts.
+They do not name another session or process.
+.Sh EXIT STATUS
+Without arguments, 0 when every line was answered; 1 when a source refused,
+in which case that line says so in place and the rest are still printed.
+With
+.Fl -frame-peak ,
+0 when the observation was printed; 1 when the observation or boot identity
+was unavailable, with an error on standard error and no observation printed.
+With
+.Fl -memory ,
+0 when the memory line was answered; 1 with an unknown memory line when
+the allocator query was refused.
+Invalid arguments exit with status 2.
+.Sh EXAMPLES
+A process without a file server channel
+.Pq Ql nofs sysinfo
+prints the kernel lines, the release line as
+.Ql no file server serves this process ,
+and
+.Ql filesystem: no file server channel ,
+with status 1.
+A file server that does not answer when the command starts is the
+runtime's refusal, status 104, before anything is printed.
+.Sh SEE ALSO
+.Xr intro 1 ,
+.Xr ps 1 ,
+.Xr release 1 ,
+.Xr uptime 1 ,
+.Xr afterboot 8

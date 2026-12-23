@@ -12,12 +12,15 @@
 <meta property="og:title" content="Status — ABSD">
 <meta property="og:description" content="What ABSD does today, what has been qualified and where, what the public source release does and does not establish, what has not been qualified, and what is deliberately absent.">
 <meta property="og:url" content="https://absd.dev/status/">
-<meta property="og:image" content="https://absd.dev/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ABSD, an experimental capability-based operating system: the trilobite emblem and an SSH session on Developer Preview 4 compiling and running a C program.">
+<meta property="og:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<meta property="og:image:width" content="1476">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:title" content="Status — ABSD">
+<meta name="twitter:description" content="What ABSD does today, what has been qualified and where, what the public source release does and does not establish, what has not been qualified, and what is deliberately absent.">
+<meta name="twitter:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://absd.dev/og-card.png">
+<meta name="twitter:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -29,6 +32,16 @@
 </header>
 <main id="main" role="main">
 <h1>Status</h1>
+<h2 id="previews">Developer preview history</h2>
+<p><strong>December 23, 2026 · <a href="/releases/absd-preview-5/">Developer Preview 5</a></strong> brings an attended installer, MWM, a native compiler, packages and verified HTTPS downloads. See the <a href="/doom/">three DOOM paths</a>, <a href="/preview-5/#tools">command inventory</a> and <a href="/releases/absd-preview-5/system/LIMITATIONS.md">limits</a>.</p>
+<ul>
+<li>December 10, 2026 · <a href="/releases/absd-preview-4/">Preview 4</a> · prepared disk with the in-guest C compiler</li>
+<li>November 28, 2026 · <a href="/releases/absd-preview-3/">Preview 3</a></li>
+<li>November 7, 2026 · <a href="/releases/absd-preview-2/">Preview 2</a></li>
+<li>October 18, 2026 · <a href="/releases/absd-preview-rc1/">Preview 1</a></li>
+</ul>
+<h2 id="historical-scope">Scope of the earlier results</h2>
+
 
 <p>ABSD's current qualification is a single-operator system under QEMU. This page lists what that covers, labelled by how strongly each statement is supported. Most of it is the recorded run of the milestone below; work accepted after that milestone is listed separately under <a href="#since">since the milestone</a>. The source is public; what was published, and how far it has itself been checked, is under <a href="#source">source release</a>.</p>
 <p class="note">On this page: <a href="#source">source release</a> · <a href="#since">since the milestone</a> · <a href="#labels">labels</a> · <a href="#works">works</a> · <a href="#qualified">qualified</a> · <a href="#not-yet">not yet qualified</a> · <a href="#limits">known limits</a> · <a href="#absent">deliberately absent</a> · <a href="#deferred">deferrals</a>. "Qualified" and "accepted" here mean that recorded checks passed and were re-examined by separate AI model sessions; no independent human has audited the code or the checks (<a href="/about/#how">how it is developed</a>).</p>
@@ -92,17 +105,17 @@
 <section class="facts" aria-labelledby="binary-preview">
 <h2 id="binary-preview">Binary developer preview</h2>
 <dl>
-<dt>Release</dt><dd>ABSD Developer Preview 4</dd>
-<dt>Kernel</dt><dd><code>54a0a9efa0c1f8d7711d3307a255adc17bb4619a</code></dd>
-<dt>Platform</dt><dd><code>c8df1ee5cb27ada86cf8aab36eeeef3a80d4ea94</code></dd>
+<dt>Release</dt><dd>ABSD Developer Preview 5</dd>
+<dt>Kernel</dt><dd><code>3a5c0b0ab95d5195f50544a5d31a9710ace9962a</code></dd>
+<dt>Platform</dt><dd><code>77b091e2cbb20f5e897b179a0362e5a41a949e3d</code></dd>
 <dt>State</dt><dd>published. Standing: <strong>published</strong>. Not yet reached: outsider-passed. Stages, in order: built, offline-boot-tested, qualified, release-authorized, published, outsider-passed. (<a href="/try/">files and limits</a>)</dd>
 </dl>
 </section>
 <p>This describes the preview image as released, not the development line. In the image:</p>
-<ul><li>Boots under QEMU 8.2 TCG on an Ubuntu 24.04 x86-64 host with the release helper; no host compiler or source checkout is needed.</li><li>Enrolls your own ed25519 key during machine creation and serves the single operator over stock OpenSSH. The login command ignores your SSH configuration, agent and system known-hosts list, and accepts only the host key the helper read from the guest&#x27;s console.</li><li>A C compiler in the guest: cc compiles and links C programs against Picolibc and ABSD&#x27;s own C library. The guide writes a small program with ed, compiles and runs it, and runs it again after a reboot. The toolchain&#x27;s notices are under /share/absd-clang/notices/ on the disk, and its corresponding source is in the release.</li><li>The disk carries 86 commands. New in this preview: cc, access (show, or run a command with a narrower view of the filesystem), du, realpath, top and fetch.</li><li>absd-sh gains return in functions and dot files. At the shell prompt, Ctrl-K erases to the end of the line; man absd-sh lists the other editing keys.</li><li>Files, the C source and the compiled program, and the SSH host key persist across clean shutdown and reboot.</li><li>What was rehearsed: a script typed the guide&#x27;s commands against these exact files under QEMU 8.2.2 with TCG on Ubuntu 24.04: the digest check and verification, the source-list check, enrollment, two boots with the same host key and strict host-key logins, an ed edit, compiling and running the C program, the edited file, the C source and the executable kept across the reboot, a second compile after the reboot, two clean ACPI S5 shutdowns and disposal. Separately, an AI agent given only the download and the guide followed the guide on the same files. Use by an outside human reader without help is unverified.</li></ul>
+<ul><li>Attended installation and local sign-in under x86-64 QEMU/KVM.</li><li>MWM, native C development, software packages, file history and verified HTTPS downloads.</li><li>A separate games archive supports three keyboard-driven DOOM paths with Freedoom. Linux and DOS need additional files.</li></ul>
 <p>Not in this preview:</p>
-<ul><li>Physical hardware of any kind.</li><li>Outbound network connections. The disk carries no network policy (net-access.conf(5)), so every network request, including every https-fetch URL, is refused at admission before a packet is sent. https-fetch is built with its root store compiled in; the missing network policy, not missing trust, is what refuses it.</li><li>A host development kit.</li><li>Upgrading from Developer Preview 3; a new preview means a new machine.</li><li>read, trap, exec, eval, wait, local, getopts, ulimit, umask, jobs, fg and bg in absd-sh, and background jobs.</li><li>KVM and more than one CPU.</li></ul>
-<p>Matching first-party ABSD source for ABSD Developer Preview 4 is <a href="https://github.com/unpingable/absd/tree/absd-preview-4">published with this release</a>. Read the <a href="https://github.com/unpingable/absd/blob/707914f40da9937cce4aff35214529f42e757ae8/README.md">reconstruction instructions and limits</a> for the exact component revisions and curated edits. The binary manifest has no source_commit; this separate source association does not establish byte-for-byte independent reproduction.</p><p>Source commit <code>707914f40da9937cce4aff35214529f42e757ae8</code>; source-manifest SHA-256 <code>70c323d173862610415ea5af91dc414623e31a54409f97a79f1796d738a27341</code>. Boot-component corresponding source and binary licence notices are listed with the files below.</p>
+<ul><li>In-place migration or a production support commitment.</li><li>Proprietary game data or a general Linux compatibility guarantee.</li></ul>
+<p>First-party <a href="https://github.com/unpingable/absd/tree/absd-preview-5">source snapshot</a> at <code>3d95d3b1c32c5c9127076d564389998c4e5ab4d5</code>. Keep the accompanying notices and sources in the system archive. A complete bit-for-bit rebuild has not been demonstrated.</p>
 
 <h2 id="since">Since the milestone</h2>
 <p>Recorded 2026-10-10. Each entry names its own scope; none of it extends the milestone's claims above. Only the first two entries are a qualified release. The rest is development work: none of it is in a qualified release, and where an entry says "not merged" the work was on a development branch outside the main line when this was recorded. The <a href="#source">source release</a> is assembled from later revisions; that it contains some of this work changes no label here, because each label is what a run established on its own revision.</p>

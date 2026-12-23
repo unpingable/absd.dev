@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Preview 5 · Installation and downloads — ABSD</title>
+<meta name="description" content="Install ABSD Developer Preview 5, explore 96 commands and play DOOM three ways. Includes native C tools, MWM and a software kit.">
+<link rel="canonical" href="https://absd.dev/releases/absd-preview-5/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABSD">
+<meta property="og:title" content="Developer Preview 5 · Installation and downloads — ABSD">
+<meta property="og:description" content="Install ABSD Developer Preview 5, explore 96 commands and play DOOM three ways. Includes native C tools, MWM and a software kit.">
+<meta property="og:url" content="https://absd.dev/releases/absd-preview-5/">
+<meta property="og:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<meta property="og:image:width" content="1476">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:title" content="Developer Preview 5 · Installation and downloads — ABSD">
+<meta name="twitter:description" content="Install ABSD Developer Preview 5, explore 96 commands and play DOOM three ways. Includes native C tools, MWM and a software kit.">
+<meta name="twitter:image:alt" content="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://absd.dev/preview-5/santa-trilobite.jpeg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" role="banner">
+<a class="wordmark" href="/">ABSD</a>
+<nav aria-label="Site"><ul><li><a href="/try/">Try</a></li><li><a href="/status/">Status</a></li><li><a href="/design/">Design</a></li><li><a href="/manual/">Manual</a></li><li><a href="/hardware/">Hardware</a></li><li><a href="/compatibility/">Compatibility</a></li><li><a href="/research/">Research</a></li><li><a href="/evidence/">Evidence</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/unpingable/absd">Source</a></li></ul></nav>
+</header>
+<main id="main" role="main">
+<h1>ABSD Developer Preview 5</h1>
+<figure class="emblem" style="max-width:100%;margin:1.5rem 0"><img src="/preview-5/santa-trilobite.jpeg" width="1476" height="672" alt="The ABSD trilobite wearing a red Santa hat against a geometric teal and coral background."></figure>
+<p><strong>Merry Christmas from ABSD!</strong> You can play DOOM. Native. Linux. DOS. An operating system is also included.</p>
+<p>Install on a blank virtual disk, sign in at the console and open MWM. Compile a C program and install a calendar package. Restart to pick up your work. The <a href="/releases/absd-preview-5/system/CAPABILITIES.md">capability inventory</a> lists all 96 installed commands. Read the <a href="/releases/absd-preview-5/RELEASE-NOTES.md">release notes</a>. See <a href="/releases/absd-preview-5/system/CHANGELOG.md">changes since Preview 4</a> and <a href="/releases/absd-preview-5/system/LIMITATIONS.md">known limitations</a>.</p>
+<p class="note"><a href="#changes">From Preview 4</a> · <a href="#files">Files</a> · <a href="#install">Installation</a> · <a href="#tools">Command inventory</a> · <a href="#source">Source</a> · <a href="#games">Games</a></p>
+<h2 id="changes">What changes after Preview 4?</h2>
+<table>
+<thead><tr><th>Task</th><th>Preview 4 kit</th><th>Preview 5 installer</th></tr></thead>
+<tbody>
+<tr><td>Sign in</td><td>Enroll a client key on the host and connect over SSH.</td><td>Choose a name and password during installation. Work offline at the console or enroll an SSH key later.</td></tr>
+<tr><td>Get software</td><td>Transfer files from the workstation. The kit lacks an outbound HTTPS grant.</td><td>Choose offline, DHCP or static IPv4. Check network permissions before fetching. The release download example verifies both hosts and the file digest.</td></tr>
+<tr><td>Build and run</td><td>Edit and compile C over SSH.</td><td>Run the compiler in the local shell or an MWM terminal. Inspect the calendar package, verify its digest and select a version to keep across boots.</td></tr>
+<tr><td>Recover work</td><td>Keep the prepared disk with its matching kit.</td><td>Use <code>versions</code> to inspect retained copies in Documents. MWM can reconnect to an editor after the manager restarts. Save before shutdown.</td></tr>
+</tbody></table>
+<h2 id="files">Choose your files</h2>
+<p><strong>System</strong> includes the attended installer, software exercises, notices, SBOM and corresponding sources. <strong>Games</strong> is optional and uses the matching system materials. Keep the two directories side by side. The base installation does not include games.</p>
+<dl class="terms"><dt><a href="https://github.com/unpingable/absd/releases/download/absd-preview-5/absd-preview-5-system.tar.gz"><code>absd-preview-5-system.tar.gz</code></a></dt><dd>428998029 bytes<br>SHA-256 <code>9871572b3af98884c9b238e3e6d405c3407174fe32bf021aa29e17e9cd46ff0e</code></dd><dt><a href="https://github.com/unpingable/absd/releases/download/absd-preview-5/absd-preview-5-games.tar.gz"><code>absd-preview-5-games.tar.gz</code></a></dt><dd>36728749 bytes<br>SHA-256 <code>8bf33553546e5c324096f35a7062c014de8b2135778dc00002570da175321db5</code></dd></dl><p><a href="https://github.com/unpingable/absd/releases/download/absd-preview-5/SHA256SUMS">Download SHA256SUMS</a> · unsigned · SHA-256 <code>223812c17bc7960247305fa4ef04898a93e6d06ab5bb8f73257fcff6880d7167</code></p><p>Release state <strong>published</strong>. Physical hardware qualification is not yet established.</p>
+<p>Compare <a href="/releases/absd-preview-5/SHA256SUMS">SHA256SUMS</a> with a trusted copy before checking either archive. Keep the notices and sources with the files they describe.</p>
+<h2 id="install">Verify and install</h2>
+<p>Use a fresh directory on x86-64 Linux with KVM, QEMU and OVMF. The December 23 installation used QEMU 8.2.2 with KVM. Stop if a check fails. With the system archive alone, run</p>
+<pre><code>echo '9871572b3af98884c9b238e3e6d405c3407174fe32bf021aa29e17e9cd46ff0e  absd-preview-5-system.tar.gz' | sha256sum --strict -c -
+tar -xzf absd-preview-5-system.tar.gz
+(cd system &amp;&amp; sha256sum --strict -c SHA256SUMS)</code></pre>
+<p>Read <a href="/releases/absd-preview-5/system/START-HERE.md">Start here</a> and <a href="/releases/absd-preview-5/system/INSTALLATION.md">Installation</a> before booting <code>system/installer.iso</code>. The installer SHA-256 is <code>16db26a7a1709e633a924f373d82c87cd074a1a606d36edddf5aacfba277a907</code>.</p>
+<p><strong>The installer erases the selected disk.</strong> Attach only the new disk and read-only installer media. The tested guest used 4 GiB of memory and a blank 4 GiB SATA disk. Preserve the old Preview 4 disk. No in-place migration or physical installation is qualified.</p>
+<h2>After first login</h2>
+<ul>
+<li><a href="/releases/absd-preview-5/system/QUICKSTART.md">First session</a> — try the shell, editor and <code>graphical mwm</code>.</li>
+<li><a href="/releases/absd-preview-5/system/DEVELOPER.md">Development</a> — compile and run a local C program.</li>
+<li><a href="/releases/absd-preview-5/system/OPERATOR.md">Operator handbook</a> — transfer software, check a package, configure networking and recover work.</li>
+</ul>
+<p>For the supplied examples, unpack the software archive as described in <a href="/releases/absd-preview-5/system/START-HERE.md">Start here</a>. Follow the <a href="/releases/absd-preview-5/system/OPERATOR.md#isolated-qemu-transfer">isolated transfer</a> steps. The <a href="/releases/absd-preview-5/system/OPERATOR.md#download-a-release-asset">HTTPS example</a> expects a single release asset. Verify the package digest before installation.</p>
+<p>Use <a href="/releases/absd-preview-5/system/OPERATOR.md#recover-a-file">file history</a> to inspect a draft before restoring it. For <a href="/releases/absd-preview-5/system/OPERATOR.md#enable-remote-access-only-if-needed">SSH access</a>, confirm the host fingerprint and test the enrolled key again after a restart.</p>
+<h2 id="tools">Find a command by task</h2>
+<p>These 96 names come from the installed <code>/bin</code> directory. Shell commands such as <code>graphical</code> are separate. Try <code>man software</code>, then <code>man cc</code> or <code>man pkg</code>. See the <a href="/releases/absd-preview-5/system/CAPABILITIES.md">observations by installer</a> for the scope of each test.</p>
+<details><summary>Write, build and install (8)</summary><p><code>cc</code> · <code>make</code> · <code>ed</code> · <code>diff</code> · <code>patch</code> · <code>pkg</code> · <code>versions</code> · <code>release</code></p></details>
+<details><summary>Use the console and desktop (14)</summary><p><code>absd-sh</code> · <code>sh</code> · <code>echo</code> · <code>env</code> · <code>printenv</code> · <code>expr</code> · <code>man</code> · <code>more</code> · <code>printf</code> · <code>pwd</code> · <code>sleep</code> · <code>terminal-size</code> · <code>test</code> · <code>mwm</code></p></details>
+<details><summary>Search and transform text (24)</summary><p><code>awk</code> · <code>cat</code> · <code>comm</code> · <code>cut</code> · <code>expand</code> · <code>fold</code> · <code>grep</code> · <code>head</code> · <code>join</code> · <code>nl</code> · <code>paste</code> · <code>rg</code> · <code>sed</code> · <code>seq</code> · <code>sort</code> · <code>split</code> · <code>sponge</code> · <code>tail</code> · <code>tee</code> · <code>tr</code> · <code>unexpand</code> · <code>uniq</code> · <code>wc</code> · <code>xargs</code></p></details>
+<details><summary>Work with files and disks (17)</summary><p><code>basename</code> · <code>cmp</code> · <code>cp</code> · <code>df</code> · <code>dirname</code> · <code>du</code> · <code>file</code> · <code>find</code> · <code>ls</code> · <code>mkdir</code> · <code>mv</code> · <code>realpath</code> · <code>rm</code> · <code>rmdir</code> · <code>stat</code> · <code>sync</code> · <code>tar</code></p></details>
+<details><summary>Check data and inspect binaries (6)</summary><p><code>base64</code> · <code>cksum</code> · <code>hexdump</code> · <code>od</code> · <code>sha256sum</code> · <code>strings</code></p></details>
+<details><summary>Inspect the machine and running programs (13)</summary><p><code>absd-top</code> · <code>date</code> · <code>dmesg</code> · <code>fuser</code> · <code>health</code> · <code>hinv</code> · <code>logs</code> · <code>ps</code> · <code>sysinfo</code> · <code>top</code> · <code>uname</code> · <code>uptime</code> · <code>who</code></p></details>
+<details><summary>Inspect access and explain outcomes (5)</summary><p><code>access</code> · <code>alibi</code> · <code>effects</code> · <code>owe</code> · <code>why</code></p></details>
+<details><summary>Inspect connections and transfer files (9)</summary><p><code>absd-sftp</code> · <code>fetch</code> · <code>host</code> · <code>https-fetch</code> · <code>ifconfig</code> · <code>interfaces</code> · <code>net-status</code> · <code>netstat</code> · <code>ping</code></p></details>
+<h2 id="source">Source and notices</h2>
+<p>In the verified system directory, extract <code>sources/absd-preview-5-source.tar.gz</code> in a fresh workspace. Read <a href="/releases/absd-preview-5/system/SOURCE-NOTICES.md">Source notices</a> and retain the companion <code>sources/source-notices.tar.gz</code>.</p>
+<h2 id="games">One level three ways</h2>
+<p>With both archives and the checksum list present, verify the pair, then unpack the games next to the verified system directory.</p>
+<pre><code>sha256sum --strict -c SHA256SUMS
+tar -xzf absd-preview-5-games.tar.gz
+(cd games &amp;&amp; sha256sum --strict -c SHA256SUMS)
+(cd system &amp;&amp; sha256sum --strict -c ../games/SYSTEM.sha256)</code></pre>
+<p>The <a href="/releases/absd-preview-5/games/README.md">game kit</a> includes the native port and Freedoom Phase 1. Build the Linux game on a separate x86-64 Linux computer. For DOSBox, obtain the specified FreeDOS ZIP yourself. Follow the <a href="/releases/absd-preview-5/games/LAUNCH.md">transfer and launch instructions</a>. Choose <strong>ABSD with one processor</strong> to play all three paths. The Linux game needs that entry. See the <a href="/doom/">tested combinations and limits</a>.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>This product includes software developed at Cygnus Support, Inc.</p>
+<p>This product includes software developed by the University of California, Berkeley.</p>
+<p>This product includes software developed by the University of California, Berkeley and its contributors</p>
+<p>This software includes regular-expression code written by Henry Spencer
+(Copyright 1992, 1993, 1994 Henry Spencer), derived from software contributed
+to Berkeley by Henry Spencer. It is an altered version: OpenBSD libc/regex as
+adapted by the LLVM project.</p>
+<p>The root store data comes from the Common CA Database (CCADB) and is used under CDLA-Permissive-2.0 and the CCADB Data Usage Terms. Its use implies no endorsement by the CCADB or its contributors.</p>
+<p>First-party <a href="https://github.com/unpingable/absd/tree/absd-preview-5">source snapshot</a> at <code>3d95d3b1c32c5c9127076d564389998c4e5ab4d5</code>. Keep the accompanying notices and sources in the system archive. A complete bit-for-bit rebuild has not been demonstrated.</p><p><a href="/status/#previews">Developer preview history</a></p>
+</main>
+<footer class="site" role="contentinfo">
+<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="https://github.com/unpingable/absd">source</a> is public under Apache-2.0 (source release <code>absd-preview-20261010</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
+<p>Facts on this site are stated as of <a href="/evidence/">milestone/general-usability-qemu-20260927</a> (kernel 1983172, platform ff025b1) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>
+</footer>
+</body>
+</html>
