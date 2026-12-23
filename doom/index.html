@@ -45,7 +45,7 @@
 </tbody></table>
 <p>These results describe the named builds only. Sound, mouse control, display scaling and physical hardware remain untested here. There is no general Linux or DOS compatibility claim.</p>
 <h2 id="launch">Run the level</h2>
-<p>For the three paths together, choose <strong>ABSD with one processor</strong> at startup. The Linux program needs a low address range and system call entry on the boot processor. An automatic boot that activates multiple processors refuses this program.</p>
+<p>For the three paths together, choose <strong>ABSD with one processor</strong> at startup. Only the bootstrap processor has the Linux system call entry in Preview 5. When user programs can run on other processors, the kernel refuses Linux launches with <code>-38</code> (<code>ENOSYS</code>). The two-processor test reached that refusal and the native shell still accepted commands. Reboot normally to use multiple processors for native ABSD programs.</p>
 <p>Start in <code>/home/operator</code>. The commands assume separately supplied executables named <code>doom</code>, <code>linux</code>, <code>foreign</code> and <code>dosbox</code>. Put the Freedoom Phase 1 IWAD in a dedicated directory as <code>doom-dos/DOOM.WAD</code>. For DOS, supply <code>SMMU.EXE</code> and <code>SMMU.WAD</code> from the <a href="https://ibiblio.org/pub/micro/pc-stuff/freedos/files/repositories/latest/html/en/games/freedoom/20250409.9/index.html">FreeDOS Freedoom package</a> in that directory. Keep unrelated files out of it.</p>
 <h3>Native</h3>
 <pre><code>graphical ./doom -iwad /home/operator/doom-dos/DOOM.WAD -warp 1 1</code></pre>
@@ -63,8 +63,9 @@ C           1a6a33226cd75892c0034d90027ca87ceea98c8fcdb897312112538835e739b8</co
 <p><a href="/status/">Published release history</a> · <a href="/try/">Current downloads</a></p>
 </main>
 <footer class="site" role="contentinfo">
-<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="https://github.com/unpingable/absd">source</a> is public under Apache-2.0 (source release <code>absd-preview-20261010</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
-<p>Facts on this site are stated as of <a href="/evidence/">milestone/general-usability-qemu-20260927</a> (kernel 1983172, platform ff025b1) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>
+<p>Current release · <a href="/releases/absd-preview-5/">ABSD Developer Preview 5</a> · 2026-12-23 · <a href="https://github.com/unpingable/absd/tree/absd-preview-5">Source <code>absd-preview-5</code></a> · <a href="/status/">Release history</a></p>
+<p>Preview testing used QEMU. <a href="/hardware/#observations">Development builds booted on physical machines</a>, including a Ryzen 3 5300U mini PC. Physical hardware remains unqualified and unsupported. Earlier <a href="/evidence/">milestone results</a> apply to the builds named there.</p>
+<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. ABSD's own code is available under Apache-2.0. <a href="https://github.com/unpingable/absd.dev">Website source</a> · <a href="/status/#labels">Evidence labels</a></p>
 </footer>
 </body>
 </html>
