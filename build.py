@@ -507,6 +507,20 @@ def binary_status():
             f'<p>Not in this preview:</p>\n<ul>{items}</ul>\n' + binary_source_note(record))
 
 
+def release_footer(source):
+    """Use the same published record as the downloads, including on older pages."""
+    if BINARY and BINARY[0]["state"] == "published" and BINARY[0]["first_party_source"]:
+        record = BINARY[0]
+        snapshot = record["first_party_source"]
+        name = html.escape(binary_preview.display_name(record))
+        return f"""<p>Current release · <a href="/releases/{record['tag']}/">{name}</a> · {record['release_date']} · <a href="{record['repository']}/tree/{snapshot['tag']}">Source <code>{snapshot['tag']}</code></a> · <a href="/status/">Release history</a></p>
+<p>Preview testing used QEMU. <a href="/hardware/#observations">Development builds booted on physical machines</a>, including a Ryzen 3 5300U mini PC. Physical hardware remains unqualified and unsupported. Earlier <a href="/evidence/">milestone results</a> apply to the builds named there.</p>
+<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. ABSD's own code is available under {SOURCE_LICENCE}. <a href="https://github.com/unpingable/absd.dev">Website source</a> · <a href="/status/#labels">Evidence labels</a></p>"""
+    # The standalone historical source preview has no selected binary release.
+    return f"""<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="{SOURCE_REPO}">source</a> is public under {SOURCE_LICENCE} (source release <code>{source["SOURCE_RELEASE_ID"]}</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
+<p>Facts on this site are stated as of <a href="/evidence/">{MILESTONE}</a> (kernel {KERNEL}, platform {PLATFORM}) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>"""
+
+
 def layout(url, title, description, body, h1_in_body=True, unlisted=False):
     source = source_values()
     full_title = f"{SITE}" if url == "/" else f"{title} — {SITE}"
@@ -561,8 +575,7 @@ def layout(url, title, description, body, h1_in_body=True, unlisted=False):
 {body.strip()}
 </main>
 <footer class="site" role="contentinfo">
-<p>ABSD is an experimental operating system by James Beck, <a href="/about/#how">built largely by AI coding agents</a> under the author's direction and not independently audited. Its <a href="{SOURCE_REPO}">source</a> is public under {SOURCE_LICENCE} (source release <code>{source["SOURCE_RELEASE_ID"]}</code>, <a href="/status/#source">what that does and does not establish</a>); it runs under QEMU only, and no physical hardware is supported. <a href="https://github.com/unpingable/absd.dev">This site's source</a> is separate.</p>
-<p>Facts on this site are stated as of <a href="/evidence/">{MILESTONE}</a> (kernel {KERNEL}, platform {PLATFORM}) unless labelled otherwise. Those revisions are earlier than the source release. <a href="/status/#labels">How statements are labelled</a>.</p>
+{release_footer(source)}
 </footer>
 </body>
 </html>
@@ -876,6 +889,12 @@ def preview5_commands(guide, manifest):
     return "\n".join(sections)
 
 
+def preview5_links(record, body):
+    entry = (record["repository"] + "/blob/" + record["first_party_source"]["commit"]
+             + "/kernel/src/foreign.rs#L140-L151")
+    return body.replace("{{LINUX_ENTRY}}", entry)
+
+
 def preview5_page(record, files):
     tour = ROOT / "content/preview-5"
     meta, body = parse_page(tour / "download.html")
@@ -887,11 +906,12 @@ def preview5_page(record, files):
                     f'<dd>{asset["bytes"]} bytes<br>SHA-256 <code>{asset["sha256"]}</code></dd>')
     sums = binary_preview.base(record) + "SHA256SUMS"
     block = ('<dl class="terms">' + "".join(rows) + '</dl>'
-             f'<p><a href="{sums}">Download SHA256SUMS</a> · unsigned · SHA-256 <code>{record["sums_sha256"]}</code></p>'
+             f'<p><a href="{sums}">Download SHA256SUMS</a> · {record["signature"]} · SHA-256 <code>{record["sums_sha256"]}</code></p>'
              f'<p>Release state <strong>{record["qualification"]}</strong>. {HARDWARE_LIMIT}</p>')
     body = body.replace("{{COMMANDS}}", commands).replace("{{ARCHIVES}}", block)
     body = body.replace("{{SYSTEM_SHA}}", next(a["sha256"] for a in record["assets"] if a["name"].endswith("-system.tar.gz")))
     body = body.replace("{{ISO_SHA}}", "16db26a7a1709e633a924f373d82c87cd074a1a606d36edddf5aacfba277a907")
+    body = preview5_links(record, body)
     body += binary_source_note(record) + '<p><a href="/status/#previews">Developer preview history</a></p>'
     body = re.sub(r'href="(?![/#]|https:)', 'href="/releases/absd-preview-5/', body)
     return meta, body

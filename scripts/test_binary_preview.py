@@ -447,6 +447,30 @@ class SourcePathUnchanged(unittest.TestCase):
         self.assertIsNone(record["binary_preview"])
         self.assertEqual(record["schema_version"], 1)
 
+    def test_release_footer_uses_selected_source_and_date(self):
+        import build
+        current = bp.load(ROOT, SOURCE_ID)
+        previous = next(b for b in bp.load_archives(ROOT, SOURCE_ID, current[0])
+                        if b[0]["tag"] == "absd-preview-4")
+        for selection in (current, previous):
+            record = selection[0]
+            with patch.object(build, "BINARY", selection):
+                footer = build.layout("/", "ABSD", "", "").split("<footer", 1)[1]
+                self.assertIn(record["first_party_source"]["tag"], footer)
+                self.assertIn(record["release_date"], footer)
+                self.assertNotIn("absd-preview-20261010", footer)
+                self.assertNotIn("20260927", footer)
+                self.assertIn("Development builds", footer)
+
+    def test_preview5_download_explains_limits_and_links_to_source(self):
+        import build
+        record, files = bp.load(ROOT, SOURCE_ID)
+        _, body = build.preview5_page(record, files)
+        self.assertIn("no release signature", body)
+        self.assertIn("bootstrap processor", body)
+        self.assertIn(record["first_party_source"]["commit"] + "/kernel/src/foreign.rs", body)
+        self.assertNotIn("{{", body)
+
     def test_preview5_manifest_and_archives_are_bound(self):
         record, files = bp.load(ROOT, SOURCE_ID)
         self.assertEqual(record["tag"], "absd-preview-5")

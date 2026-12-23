@@ -92,7 +92,7 @@ def stage_preview5(assets, out):
     meta, body = build.parse_page(tour / "download.html")
     commands = build.preview5_commands(files["system/CAPABILITIES.md"].decode(),
                                  files.pop("system/INSTALLED-MANIFEST").decode())
-    body = body.replace("{{COMMANDS}}", commands)
+    body = build.preview5_links(build.BINARY[0], body).replace("{{COMMANDS}}", commands)
     body = body.replace("{{ARCHIVES}}", '<dl class="terms">' + "".join(rows) + "</dl>")
     body = body.replace("{{SYSTEM_SHA}}", system_digest).replace("{{ISO_SHA}}", iso)
     files["index.html"] = build.layout(f"/releases/{tag}/", meta["title"], meta["description"],

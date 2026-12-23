@@ -82,7 +82,7 @@ pkg run cal -- 12 2026</code></pre>
 <p><a href="/doom/">DOOM Compatibility Matrix</a> · Compare the three execution paths and see which boot option the Linux version needs.</p>
 <p>Choose <strong>ABSD with one processor</strong> at startup to try the same Freedoom level three ways. On each path the operator held Right Ctrl to fire and watched the count drop from 50 to 45. The operator moved through E1M1, turned, quit with F10 and Y, returned to the console and launched each game again. All three normal exits returned status 0.</p>
 <p>A serial interrupt ended another DOS session with status 130. The journal recorded withdrawal of display and input access and the shell killing DOSBox. The next launch worked. USB Ctrl+C had no such effect on build B.</p>
-<p>Linux failed on build B. The December 23 installer provides the low addresses the Linux program needs on the one-processor entry. The same installed disk refused the Linux program when automatic startup activated two processors. The shell stayed usable.</p>
+<p>Linux failed on build B. Preview 5 provides the low addresses this game needs. Separately, only the bootstrap processor can handle Linux system calls. Choose the one-processor entry for Linux programs. The same installed disk refused the Linux program when automatic startup activated two processors. The shell stayed usable.</p>
 <table>
 <thead><tr><th>Path</th><th>What ran</th><th>What ABSD managed</th></tr></thead>
 <tbody>

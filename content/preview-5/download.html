@@ -17,7 +17,8 @@
 <h2 id="files">Choose your files</h2>
 <p><strong>System</strong> includes the attended installer, software exercises, notices, SBOM and corresponding sources. <strong>Games</strong> is optional and uses the matching system materials. Keep the two directories side by side. The base installation does not include games.</p>
 {{ARCHIVES}}
-<p>Compare <a href="SHA256SUMS">SHA256SUMS</a> with a trusted copy before checking either archive. Keep the notices and sources with the files they describe.</p>
+<p><strong>What the checksums establish.</strong> Preview 5 has no release signature. The commands below check that your downloads match the published bytes. They catch corruption, but anyone who can replace both an archive and its checksum can make them agree.</p>
+<p>The <a href="SHA256SUMS">copy on this site</a> and the one on GitHub come from the same project. If you need to authenticate the publisher, obtain the checksum list’s SHA-256 through an independent channel you trust before using the files. Stop if you cannot confirm it. Keep the notices and sources with the archives.</p>
 <h2 id="install">Verify and install</h2>
 <p>Use a fresh directory on x86-64 Linux with KVM, QEMU and OVMF. The December 23 installation used QEMU 8.2.2 with KVM. Stop if a check fails. With the system archive alone, run</p>
 <pre><code>echo '{{SYSTEM_SHA}}  absd-preview-5-system.tar.gz' | sha256sum --strict -c -
@@ -44,7 +45,7 @@ tar -xzf absd-preview-5-system.tar.gz
 tar -xzf absd-preview-5-games.tar.gz
 (cd games &amp;&amp; sha256sum --strict -c SHA256SUMS)
 (cd system &amp;&amp; sha256sum --strict -c ../games/SYSTEM.sha256)</code></pre>
-<p>The <a href="games/README.md">game kit</a> includes the native port and Freedoom Phase 1. Build the Linux game on a separate x86-64 Linux computer. For DOSBox, obtain the specified FreeDOS ZIP yourself. Follow the <a href="games/LAUNCH.md">transfer and launch instructions</a>. Choose <strong>ABSD with one processor</strong> to play all three paths. The Linux game needs that entry. See the <a href="/doom/">tested combinations and limits</a>.</p>
+<p>The <a href="games/README.md">game kit</a> includes the native port and Freedoom Phase 1. Build the Linux game on a separate x86-64 Linux computer. For DOSBox, obtain the specified FreeDOS ZIP yourself. Follow the <a href="games/LAUNCH.md">transfer and launch instructions</a>. Choose <strong>ABSD with one processor</strong> to play all three paths. Only the bootstrap processor has the <a href="{{LINUX_ENTRY}}">Linux system call entry</a> in Preview 5. The kernel refuses to launch Linux programs when user processes can run on other processors. Native ABSD programs can still use multiple processors on a normal boot. See the <a href="/doom/">tested combinations and limits</a>.</p>
 <h2 id="acknowledgements">Acknowledgements</h2>
 <p>This product includes software developed at Cygnus Support, Inc.</p>
 <p>This product includes software developed by the University of California, Berkeley.</p>
