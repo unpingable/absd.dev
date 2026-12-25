@@ -65,7 +65,7 @@
 
 <h2 id="personality">Personality layers</h2>
 <p><span class="label l-mq">MILESTONE-QUALIFIED</span> The kernel interface is native: images, handle vectors, rights, pipes, cells. Arguments, environment, working directory, <code>std::process</code>, and the file API are a Unix-style personality implemented in userspace, in the Rust runtime above that interface. The kernel knows none of them.</p>
-<p><span class="label l-planned">PLANNED</span> An integer file-descriptor table would be a userspace table over handles, added when a program needs one. Linux binary compatibility, if it is ever built, would be a separate personality above the native interfaces: it would translate Linux behaviour into native mechanisms and would not become the native specification. See <a href="/compatibility/">compatibility</a>.</p>
+<p>In Developer Preview 5, integer file descriptors exist only in the C library, as a table inside each program. The kernel has none. Developer Preview 5 contains an experimental Linux personality above the native interfaces, tested with one program, a build of DOOM. It translates that program's Linux requests into native mechanisms and is not the native specification. See <a href="/compatibility/">compatibility</a>.</p>
 </main>
 <footer class="site" role="contentinfo">
 <p>Current release · <a href="/releases/absd-preview-5/">ABSD Developer Preview 5</a> · 2026-12-23 · <a href="https://github.com/unpingable/absd/tree/absd-preview-5">Source <code>absd-preview-5</code></a> · <a href="/status/">Release history</a></p>
