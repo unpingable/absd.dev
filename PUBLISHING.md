@@ -93,9 +93,11 @@ boot or device test of a development build is development evidence under
 Architecture: native ABSD mechanisms, with their authority and failure
 semantics, are the specification. Unix-style behaviour is a personality
 implemented in userspace above the native interface, not the substrate;
-ABSD is not built on Unix or Linux. Linux or other foreign binary
-compatibility is direction: a separate personality that would not become
-the native specification, claimed by no release.
+ABSD is not built on Unix or Linux. Developer Preview 5 contains an
+experimental Linux personality above the native interfaces, tested with
+one program (a build of DOOM). Say which program was tested. General Linux
+or other foreign binary compatibility is claimed by no release, and the
+personality is not the native specification.
 
 ## Binary preview (absd-coord #31, #32)
 

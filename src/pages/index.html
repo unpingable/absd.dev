@@ -26,7 +26,7 @@
 <dt>Explicit authority</dt>
 <dd>A process can touch only what it was handed: handles to kernel objects, each carrying rights that can be dropped and never added. There are no user IDs and no ambient privilege. This is the capability model of earlier systems, not a new invention. <a href="/design/#handles">Design: handles and rights</a>.</dd>
 <dt>Bounded scheduling and recovery</dt>
-<dd>Bounds are fixed limits, not timing guarantees: 16 processes in the whole system and four SSH connections by default. Processes are preempted by a timer; the experimental periodic scheduling class has no real-time guarantee. Failure handling and its evidence depend on the revision. <a href="/design/#replacement">Design: replacement is not recovery</a>.</dd>
+<dd>Bounds are fixed limits, not timing guarantees. At the September 2026 milestone they were 16 processes in the whole system and four SSH connections by default. Processes are preempted by a timer; the experimental periodic scheduling class has no real-time guarantee. Failure handling and its evidence depend on the revision. <a href="/design/#replacement">Design: replacement is not recovery</a>.</dd>
 <dt>Evidence-oriented engineering</dt>
 <dd>Claims on the status, design, hardware, and evidence pages carry a label saying how strongly each is supported, in which environment, and where the claim stops. Failed runs stay on record. <a href="/status/#labels">How statements are labelled</a>.</dd>
 </dl>

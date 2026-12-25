@@ -2,7 +2,7 @@
 <!-- description: How ABSD's native interfaces, Rust std userspace, and Unix-style personality relate, and what the earlier Rust porting trial measured: 10 of 19 build, 9 run, 19 of 25 cases agree with Linux. -->
 <h1>Compatibility</h1>{{DEVELOPMENT}}
 
-<p>The milestone tested here used the native ABSD interface and could not run Linux binaries. Ordinary programs reach it through layers, each built on the one below and none redefining it.</p>
+<p>The milestone tested on this page used the native ABSD interface and could not run Linux binaries. Ordinary programs reach it through layers, each built on the one below and none redefining it.</p>
 
 <h2 id="layers">Layers</h2>
 <dl class="terms">
@@ -14,8 +14,8 @@
 <dd>Arguments, environment, working directory, relative paths, and program start from the filesystem, implemented in the userspace runtime. The shell, the commands, and the SSH server are written against it.</dd>
 <dt>Integer file descriptors <span class="label l-planned">PLANNED</span></dt>
 <dd>Deferred until a program needs them. It would be a userspace table over handles; descriptor numbers would not weaken handle staleness.</dd>
-<dt>Linux binary personality <span class="label l-planned">PLANNED</span></dt>
-<dd>This milestone predates the experimental Linux personality. That work uses native ABSD mechanisms to run selected programs. It remains outside the published previews.</dd>
+<dt>Linux binary personality <span class="label l-exp">EXPERIMENTAL-INTEGRATION</span></dt>
+<dd>This milestone predates the experimental Linux personality. In Developer Preview 5 it runs one tested program, a static x86-64 Linux build of DOOM, on the one-processor boot entry. Other Linux programs are untested and most should be expected to fail. See the <a href="{{SOURCE_REPO}}/blob/absd-preview-5/platform/examples/linux-personality/service.rs">requests it answers</a>.</dd>
 <dt>C programs <span class="label l-unsupported">UNSUPPORTED</span></dt>
 <dd>At this page's milestone, the target has no general C runtime, <code>crt0</code>, or libc. C used there is compiled freestanding: the SQLite amalgamation and, in the AG integration build, the <code>ring</code> crate's C and assembly. The experimental C toolchain and other later development builds belong to their own revisions and do not change the results below. Developer Preview 4 ships a C compiler, <code>cc</code>, in the guest: it compiles and links C programs against Picolibc and ABSD's own C library.</dd>
 </dl>

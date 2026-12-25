@@ -59,7 +59,7 @@
 <dt>Several principals without accounts</dt>
 <dd>Today one operator identity holds a fixed authority ceiling. How independently authenticated principals can hold different authority without importing user IDs and permission bits is an open design problem <span class="label l-planned">PLANNED</span>.</dd>
 <dt>Compatibility above native semantics</dt>
-<dd>How much ordinary software runs above a native interface that differs from Unix, and where it stops, is measured for Rust programs <span class="label l-mq">MILESTONE-QUALIFIED</span>. A foreign-binary personality is a deferred experiment, with a stop rule if it begins to pull the native design toward the foreign one <span class="label l-planned">PLANNED</span>.</dd>
+<dd>How much ordinary software runs above a native interface that differs from Unix, and where it stops, is measured for Rust programs <span class="label l-mq">MILESTONE-QUALIFIED</span>. A foreign-binary personality, tested with one Linux program in Developer Preview 5, is an experiment with a stop rule if it begins to pull the native design toward the foreign one <span class="label l-exp">EXPERIMENTAL-INTEGRATION</span>.</dd>
 <dt>Operating the system, not just running it</dt>
 <dd>Configuration, time, networking status, and failure records as explicit contracts with desired and observed state, rather than as files read once at boot <span class="label l-planned">PLANNED</span>. The north star is a system that runs unattended for months within declared limits; that is a direction, not a claim.</dd>
 </dl>
@@ -88,7 +88,7 @@
 <li>Not a verified system: no formal proof of the kernel or platform is claimed. Claims rest on recorded runs and review, under named environments and failure models.</li>
 <li>Not hardware-supported. Physical hardware qualification: not yet established.</li>
 <li>Not an AI operating system, and not a product or a company.</li>
-<li>Not a distribution. The source is public and builds an image that runs under QEMU; no images, packages, or installer are offered.</li>
+<li>Not a distribution. Developer previews are published as downloads that run under QEMU; there is no public package catalogue and no support commitment.</li>
 <li>Not independently reviewed. The implementation and its review are largely the work of AI coding agents directed by one developer; no outside human has audited either. See <a href="/about/#how">how it is developed</a>.</li>
 </ul>
 

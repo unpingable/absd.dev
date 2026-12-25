@@ -1043,7 +1043,7 @@ def main():
     replacements["{{RC1_SOURCE_STANDING}}"] = rc1_source_standing()
     replacements["{{RC1_CHECK_STANDING}}"] = rc1_check_standing()
     replacements["{{NATIVE_SCOPE}}"] = (
-        'Preview 5 runs selected Linux programs under a supervisor and DOS programs inside DOSBox. General Unix and Linux compatibility is outside this preview. Keep your old disk and install on a blank one.' if show_tour() else
+        'Preview 5 runs one tested Linux program, a build of DOOM, under a supervisor and one tested DOS game inside DOSBox. General Linux and DOS compatibility is outside this preview. Keep your old disk and install on a blank one.' if show_tour() else
         'The published previews do not run Unix or Linux binaries. Existing Unix or Linux software needs porting. The published developer previews have no staged upgrade or rollback; a newer preview requires a new machine.')
     replacements["{{ADMIN_SCOPE}}"] = (
         'with local sign-in and optional SSH in Preview 5.' if show_tour() else
