@@ -55,7 +55,7 @@
 <table>
 <thead><tr><th scope="col">Configuration</th><th scope="col">What ran</th></tr></thead>
 <tbody>
-<tr><td>x86-64 QEMU with KVM on one development host, 2, 4, and 6 virtual CPUs</td><td>Several-CPU scheduling and migration. Switched off in ordinary boots and in every release.</td></tr>
+<tr><td>x86-64 QEMU with KVM on one development host, 2, 4, and 6 virtual CPUs</td><td>Several-CPU scheduling and migration. Switched off in ordinary boots and releases at the time. Preview 5 can use several processors for ABSD's own programs.</td></tr>
 <tr><td>64-bit ARM: QEMU's <code>virt</code> machine, GICv2 or GICv3, virtio block device; TCG on the development host, and Apple's Hypervisor framework on one Mac</td><td>The kernel port and its test programs, and the filesystem as the first process. Not the operator system. A virtual machine on a Mac is not ARM hardware support: ABSD has not been booted on any physical ARM machine.</td></tr>
 <tr><td>x86-64 QEMU with TCG, <code>qemu-xhci</code> USB controller model</td><td>A boot-time probe that enumerates one directly attached device and reads its descriptor. No hubs, no device drivers, not run on a physical controller.</td></tr>
 </tbody>
